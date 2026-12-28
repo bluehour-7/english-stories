@@ -1,0 +1,1754 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trang Đọc — Luyện Đọc Tiếng Anh A2–B1</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            serif: ['"Lora"', 'ui-serif', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('trangdoc_theme');
+        if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    .font-serif {
+      font-family: "Lora", ui-serif, Georgia, serif;
+    }
+    .font-mono {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+    }
+    .word-token {
+      cursor: pointer;
+      border-radius: 3px;
+      padding: 0 1px;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+    .word-token:hover {
+      background-color: rgba(15, 118, 110, 0.14);
+      color: #0F766E;
+    }
+    .dark .word-token:hover {
+      background-color: rgba(45, 212, 191, 0.18);
+      color: #5EEAD4;
+    }
+    .word-active {
+      background-color: #0F766E !important;
+      color: #FFFFFF !important;
+    }
+    .dark .word-active {
+      background-color: #14B8A6 !important;
+      color: #0A0A09 !important;
+    }
+    .word-saved {
+      text-decoration: underline dotted rgba(15, 118, 110, 0.55);
+      text-underline-offset: 4px;
+    }
+    .dark .word-saved {
+      text-decoration-color: rgba(94, 234, 212, 0.55);
+    }
+    .sent-active {
+      background-color: #FEF08A;
+      color: #1C1917;
+      border-radius: 4px;
+      padding: 1px 2px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    .dark .sent-active {
+      background-color: rgba(202, 138, 4, 0.36);
+      color: #FEF9C3;
+    }
+    .sent-bookmark {
+      outline: 1.5px dashed rgba(15, 118, 110, 0.55);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+    .dark .sent-bookmark {
+      outline-color: rgba(94, 234, 212, 0.5);
+    }
+
+    /* Speed range slider */
+    input[type='range'].speed-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type='range'].speed-slider::-webkit-slider-runnable-track {
+      height: 4px;
+      border-radius: 999px;
+      background: #D6D3CD;
+    }
+    .dark input[type='range'].speed-slider::-webkit-slider-runnable-track {
+      background: #444038;
+    }
+    input[type='range'].speed-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -6px;
+      height: 16px;
+      width: 16px;
+      border-radius: 999px;
+      background: #0F766E;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+    .dark input[type='range'].speed-slider::-webkit-slider-thumb {
+      background: #2DD4BF;
+      border-color: #1D1B18;
+    }
+    input[type='range'].speed-slider::-moz-range-track {
+      height: 4px;
+      border-radius: 999px;
+      background: #D6D3CD;
+    }
+    .dark input[type='range'].speed-slider::-moz-range-track {
+      background: #444038;
+    }
+    input[type='range'].speed-slider::-moz-range-thumb {
+      height: 16px;
+      width: 16px;
+      border-radius: 999px;
+      background: #0F766E;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+    .dark input[type='range'].speed-slider::-moz-range-thumb {
+      background: #2DD4BF;
+      border-color: #1D1B18;
+    }
+
+    /* Flashcard 3D flip */
+    .flashcard-scene {
+      perspective: 1200px;
+    }
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 290px;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      transform-style: preserve-3d;
+    }
+    .flashcard-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .flashcard-back {
+      transform: rotateY(180deg);
+    }
+
+    @keyframes popupFadeIn {
+      from { opacity: 0; transform: translateY(4px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-popup {
+      animation: popupFadeIn 150ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .flashcard-inner, .animate-popup, .word-token {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#FAF9F6] text-[#1C1917] dark:bg-[#141311] dark:text-[#F5F3EE] min-h-screen transition-colors duration-200">
+  <!-- Compact 3-zone header -->
+  <header class="sticky top-0 z-30 bg-[#FAF9F6]/92 dark:bg-[#141311]/92 backdrop-blur border-b border-[#E6E2DA] dark:border-[#332F29]">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-6">
+      <button type="button" onclick="switchTab('library')" class="font-serif text-lg sm:text-xl font-semibold tracking-tight whitespace-nowrap shrink-0 hover:text-[#0F766E] dark:hover:text-[#5EEAD4] transition-colors">
+        Trang Đọc
+      </button>
+
+      <nav class="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm font-medium shrink-0" aria-label="Điều hướng chính">
+        <button type="button" data-tab="library" onclick="switchTab('library')" class="tab-btn whitespace-nowrap shrink-0 py-1.5 border-b-2 transition-colors">
+          <span class="sm:hidden">Thư viện</span>
+          <span class="hidden sm:inline">Thư viện truyện</span>
+        </button>
+        <button type="button" data-tab="add" onclick="switchTab('add')" class="tab-btn whitespace-nowrap shrink-0 py-1.5 border-b-2 transition-colors">
+          <span class="sm:hidden">Thêm</span>
+          <span class="hidden sm:inline">Tự thêm truyện</span>
+        </button>
+        <button type="button" data-tab="vocab" onclick="switchTab('vocab')" class="tab-btn whitespace-nowrap shrink-0 py-1.5 border-b-2 transition-colors">
+          <span class="sm:hidden">Từ vựng</span>
+          <span class="hidden sm:inline">Sổ tay từ vựng</span>
+          <span id="vocab-count" class="tabular-nums opacity-75 ml-0.5"></span>
+        </button>
+      </nav>
+
+      <button id="theme-btn" type="button" onclick="toggleTheme()" aria-label="Chuyển đổi chế độ Sáng hoặc Tối" class="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 sm:px-3 py-1.5 rounded-lg border border-[#D6D3CD] dark:border-[#3D3830] bg-white dark:bg-[#1D1B18] hover:bg-[#F2F0EC] dark:hover:bg-[#26231F] whitespace-nowrap shrink-0 transition-colors">
+        <span id="theme-icon" aria-hidden="true"></span>
+        <span id="theme-label">Tối</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-7 sm:py-10 pb-24">
+    <section id="view-library"></section>
+    <section id="view-reader" class="hidden"></section>
+    <section id="view-add" class="hidden"></section>
+    <section id="view-vocab" class="hidden"></section>
+  </main>
+
+  <div id="word-popup" role="dialog" aria-modal="false" class="hidden fixed z-50 bg-white dark:bg-[#1D1B18] border border-[#E6E2DA] dark:border-[#3A352E] rounded-xl shadow-xl p-4 text-sm animate-popup"></div>
+
+  <script>
+    const BUILT_IN = [
+      {
+        id: 'old-clockmaker-london',
+        title: 'The Old Clockmaker of London',
+        level: 'A2–B1',
+        genre: 'Phong cách Dickens',
+        coverGradient: 'from-[#163B3A] via-[#1F4E4A] to-[#4A3B28]',
+        summary: 'Vào một buổi tối mưa lạnh ở London, người thợ đồng hồ già Arthur Finch sửa miễn phí chiếc đồng hồ bạc cho cậu bé học việc nghèo và nhận lại món quà ấm lòng sáng hôm sau.',
+        createdAt: 1700000001000,
+        paragraphs: [
+          {
+            en: 'In a narrow street near the River Thames stood a tiny wooden shop filled with the quiet ticking of a hundred clocks. Its owner was Mr. Arthur Finch, an old man with silver hair, warm eyes, and patient hands. Every evening, while cold rain tapped against the glass window, Arthur lit his brass lamp and carefully repaired broken watches for people across the city.',
+            vi: 'Trong một con phố hẹp gần sông Thames có một cửa tiệm gỗ nhỏ ngập tràn tiếng tích tắc khẽ khàng của hàng trăm chiếc đồng hồ. Chủ tiệm là ông Arthur Finch, một cụ già mái tóc bạc, ánh mắt ấm áp và đôi tay kiên nhẫn. Mỗi buổi tối, khi mưa lạnh gõ nhẹ lên khung cửa kính, ông Arthur lại thắp chiếc đèn đồng và cẩn thận sửa những chiếc đồng hồ hỏng cho người dân khắp thành phố.'
+          },
+          {
+            en: 'One December night, the shop bell rang softly. A thin boy in a wet wool coat stepped inside, holding a rusty silver pocket watch. "Please, sir," the boy whispered, "this watch belonged to my father. It stopped three days ago, and I only have two copper coins." He placed the small watch on the oak desk and looked down at his worn shoes.',
+            vi: 'Một đêm tháng Mười Hai, chuông cửa tiệm khẽ reo lên. Một cậu bé gầy gò mặc chiếc áo khoác len ướt bước vào, tay cầm chiếc đồng hồ bỏ túi bằng bạc đã rỉ sét. "Xin ông giúp cháu," cậu bé thì thầm, "chiếc đồng hồ này là của cha cháu. Nó ngừng chạy ba ngày trước, và cháu chỉ có hai đồng xu nhỏ." Cậu đặt chiếc đồng hồ nhỏ lên bàn gỗ sồi rồi cúi nhìn đôi giày sờn cũ.'
+          },
+          {
+            en: 'Arthur smiled gently and opened the back cover with his tiny tools. Inside, one small wheel was bent and covered with dust. "Keep your coins for warm bread, young friend," Arthur said kindly. "Come back tomorrow morning at eight." For over an hour, the old clockmaker cleaned every tiny gear until the watch began to tick steadily again.',
+            vi: 'Ông Arthur mỉm cười hiền hậu và dùng bộ dụng cụ nhỏ mở nắp sau đồng hồ. Bên trong, một bánh răng nhỏ bị cong và bám đầy bụi. "Hãy giữ lại tiền xu để mua bánh mì nóng đi, cậu bạn nhỏ," ông Arthur nói đầy tử tế. "Sáng mai lúc tám giờ cháu quay lại nhé." Suốt hơn một giờ liền, người thợ đồng hồ già lau sạch từng bánh răng nhỏ cho đến khi chiếc đồng hồ bắt đầu tích tắc đều đặn trở lại.'
+          },
+          {
+            en: 'The next morning, thick winter fog wrapped the street in white silence. When Arthur unlocked his shop door, he found a small paper basket on the stone step. Inside sat two fresh loaves of golden bread, still warm from the bakery oven, and a short note written in crooked letters: "Thank you for giving me back my father\'s voice."',
+            vi: 'Sáng hôm sau, sương mù mùa đông dày đặc bao phủ con phố trong sự tĩnh lặng trắng xóa. Khi ông Arthur mở khóa cửa tiệm, ông thấy một chiếc giỏ giấy nhỏ đặt trên bậc đá. Bên trong là hai ổ bánh mì vàng ươm còn nóng hổi vừa ra lò, cùng một mảnh giấy ngắn viết bằng nét chữ nguệch ngoạc: "Cảm ơn ông đã trả lại cho cháu tiếng nói của cha."'
+          },
+          {
+            en: 'That morning, Arthur made a cup of hot tea and listened to the steady rhythm of his shop. A simple act of kindness had warmed two hearts on the coldest day of winter. Sometimes, the smallest gift of time can fix much more than a broken clock.',
+            vi: 'Sáng hôm đó, ông Arthur pha một tách trà nóng và lắng nghe nhịp đập đều đặn trong cửa tiệm của mình. Một hành động tử tế giản dị đã sưởi ấm hai trái tim giữa ngày lạnh nhất của mùa đông. Đôi khi, món quà thời gian nhỏ bé nhất lại có thể chữa lành nhiều hơn cả một chiếc đồng hồ hỏng.'
+          }
+        ]
+      },
+      {
+        id: 'boy-planted-lanterns',
+        title: 'The Boy Who Hung Lanterns',
+        level: 'A2',
+        genre: 'Truyện ngụ ngôn',
+        coverGradient: 'from-[#0E2F3B] via-[#1B4954] to-[#2B3D30]',
+        summary: 'Cậu bé Leo sống cạnh cây cầu gỗ qua dòng sông rừng tối tăm. Mỗi tối cậu đều treo những chiếc đèn lồng giấy nhỏ để người qua đường không bị lạc giữa màn sương đêm.',
+        createdAt: 1700000002000,
+        paragraphs: [
+          {
+            en: 'At the edge of a quiet pine forest stood an old wooden bridge over a dark river. Every evening after sunset, thick mist rolled across the water and hid the narrow path. Travelers often worried about slipping on the wet boards as they walked home to the village.',
+            vi: 'Ở rìa khu rừng thông yên tĩnh có một cây cầu gỗ cũ bắc qua dòng sông tối màu. Mỗi buổi tối sau khi mặt trời lặn, sương mù dày đặc cuộn qua mặt nước và che khuất lối đi hẹp. Người qua đường thường lo lắng bị trượt ngã trên những tấm ván ướt khi trở về làng.'
+          },
+          {
+            en: 'Near that bridge lived a curious boy named Leo. While other children hurried indoors when the sky turned purple, Leo stayed outside with bamboo strips, yellow paper, and short beeswax candles. Every week, he built new lanterns and hung them carefully along the bridge railing.',
+            vi: 'Gần cây cầu đó có cậu bé hay tìm tòi tên là Leo sinh sống. Trong khi những đứa trẻ khác vội chạy vào nhà khi bầu trời ngả tím, Leo vẫn ở ngoài với những thanh tre, giấy vàng và những cây nến sáp ong ngắn. Mỗi tuần, cậu lại làm những chiếc đèn lồng mới rồi cẩn thận treo dọc lan can cầu.'
+          },
+          {
+            en: 'Some neighbors laughed softly at his habit. "One boy cannot light up the whole forest," an old farmer told him. "The wind will blow your paper lamps away before midnight." Leo simply smiled, tied the cotton strings tighter, and continued placing gentle pools of golden light across the river.',
+            vi: 'Một vài người hàng xóm khẽ cười thói quen của cậu. "Một cậu bé không thể thắp sáng cả khu rừng đâu," một bác nông dân già bảo cậu. "Gió sẽ thổi bay mấy cái đèn giấy của cháu trước nửa đêm thôi." Leo chỉ mỉm cười, buộc chặt sợi dây bông hơn và tiếp tục đặt những vầng sáng vàng dịu dàng soi xuống mặt sông.'
+          },
+          {
+            en: 'Then came a stormy autumn night. Heavy wind rattled every window in the village, and the doctor could not see the road to help a sick child across the river. Suddenly, through the falling rain, he spotted a glowing line of amber lights dancing safely over the bridge.',
+            vi: 'Rồi một đêm mùa thu giông bão ập đến. Gió lớn làm rung lắc từng khung cửa sổ trong làng, và vị bác sĩ không thể nhìn thấy đường để sang sông chữa cho một em bé bị ốm. Bỗng nhiên, xuyên qua màn mưa rơi, ông nhìn thấy một dãy ánh sáng hổ phách lung linh chỉ lối an toàn qua cầu.'
+          },
+          {
+            en: 'The doctor reached the other side in time, and the next evening the villagers brought oil, paper, and strong glass covers to the bridge. Leo no longer worked alone. Everyone learned that even a small light, kept faithfully in the dark, can guide many people home.',
+            vi: 'Vị bác sĩ kịp sang bờ bên kia, và tối hôm sau dân làng mang dầu, giấy và những chiếc chụp kính chắc chắn đến cây cầu. Leo không còn làm việc một mình nữa. Mọi người đều hiểu rằng ngay cả một ánh sáng nhỏ, nếu được giữ gìn bền bỉ trong bóng tối, cũng có thể dẫn lối nhiều người về nhà.'
+          }
+        ]
+      },
+      {
+        id: 'letter-library-book',
+        title: 'The Postcard in Chapter Four',
+        level: 'B1',
+        genre: 'Đời thường hiện đại',
+        coverGradient: 'from-[#3D3529] via-[#5A4E3C] to-[#26413C]',
+        summary: 'Maya mượn một cuốn tiểu thuyết cũ từ thư viện trường và phát hiện tấm bưu thiếp viết từ năm 1984 kẹp trong chương bốn — khởi đầu cho một cuộc gặp gỡ thú vị ở hiệu sách góc phố.',
+        createdAt: 1700000003000,
+        paragraphs: [
+          {
+            en: 'On a sunny Tuesday afternoon, Maya borrowed a worn green novel from the quietest shelf of the city library. She loved old books because they carried traces of earlier readers—soft corners, faint pencil notes, and the comforting smell of aged paper. That evening, while drinking chamomile tea beside her window, she reached chapter four and felt something stiff slip onto the desk.',
+            vi: 'Vào một buổi chiều thứ Ba đầy nắng, Maya mượn một cuốn tiểu thuyết bìa xanh lá đã sờn từ kệ sách yên tĩnh nhất trong thư viện thành phố. Cô yêu những cuốn sách cũ vì chúng lưu giữ dấu vết của những người đọc trước — góc giấy mềm, nét bút chì mờ và mùi giấy cũ dễ chịu. Tối hôm đó, khi đang uống trà hoa cúc bên cửa sổ, cô đọc đến chương bốn và cảm thấy một vật cứng trượt ra rơi lên bàn.'
+          },
+          {
+            en: 'It was a cream-colored postcard dated October 1984. The front showed a quiet harbor filled with white fishing boats. On the back, neat blue ink read: "Dear Clara, I left my favorite quote in this book for you to find when you return from university. Meet me at Maple Street Bookshop on Saturday at three if you still love rainy novels."',
+            vi: 'Đó là một tấm bưu thiếp màu kem đề ngày tháng Mười năm 1984. Mặt trước in hình một bến cảng yên bình với những chiếc thuyền đánh cá màu trắng. Mặt sau là dòng mực xanh ngay ngắn: "Clara thân mến, anh để lại câu trích dẫn anh thích nhất trong cuốn sách này để em tìm thấy khi tốt nghiệp đại học trở về. Hãy gặp anh ở Hiệu sách phố Maple lúc ba giờ chiều thứ Bảy nếu em vẫn yêu những cuốn tiểu thuyết ngày mưa."'
+          },
+          {
+            en: 'Curious and moved, Maya checked the library stamp inside the cover. The book had not been borrowed for nearly forty years, which meant Clara might never have received the message. Out of simple curiosity, Maya looked up Maple Street Bookshop on her phone and discovered that the little shop was still open across town.',
+            vi: 'Tò mò và xúc động, Maya kiểm tra dấu mộc thư viện ở bìa trong. Cuốn sách đã không ai mượn suốt gần bốn mươi năm, điều đó có nghĩa Clara có lẽ chưa từng nhận được lời nhắn ấy. Vì hiếu kỳ giản dị, Maya tra cứu Hiệu sách phố Maple trên điện thoại và phát hiện cửa tiệm nhỏ đó vẫn mở cửa ở bên kia thành phố.'
+          },
+          {
+            en: 'On Saturday afternoon, Maya carried the green novel and the old postcard into the warm bookshop. Behind the wooden counter stood a cheerful older woman wearing silver reading glasses. When Maya quietly placed the postcard on the counter, the woman froze for a second, smiled broadly, and called out toward the back room.',
+            vi: 'Chiều thứ Bảy, Maya mang cuốn tiểu thuyết xanh lá cùng tấm bưu thiếp cũ bước vào hiệu sách ấm cúng. Phía sau quầy gỗ là một bà cụ vui tính đeo kính đọc sách gọng bạc. Khi Maya nhẹ nhàng đặt tấm bưu thiếp lên quầy, bà cụ sững lại một giây, mỉm cười thật tươi rồi gọi vọng về phía căn phòng phía sau.'
+          },
+          {
+            en: 'A moment later, an elderly man stepped out holding two mugs of coffee. Clara and her husband had married thirty-five years ago and opened the bookshop together, never realizing the missing card was resting safely inside chapter four. They laughed with delight and invited Maya to stay for coffee and stories about the books they loved.',
+            vi: 'Một lát sau, một cụ ông bước ra cầm hai cốc cà phê. Hóa ra Clara và chồng đã kết hôn được ba mươi lăm năm và cùng nhau mở hiệu sách này, mà chưa bao giờ biết tấm bưu thiếp bị thất lạc vẫn nằm yên trong chương bốn. Hai ông bà cười thích thú rồi mời Maya ở lại uống cà phê và nghe kể về những cuốn sách họ yêu quý.'
+          }
+        ]
+      }
+    ];
+
+    // Mini offline dictionary fallback (word -> [viMeaning, phonetic, partOfSpeech])
+    const OFFLINE_DICT = {
+      act: ['hành động, việc làm', '/ækt/', 'noun'], across: ['băng qua, khắp', '/əˈkrɒs/', 'preposition'], afternoon: ['buổi chiều', '/ˌɑːftəˈnuːn/', 'noun'],
+      aged: ['lâu năm, lớn tuổi', '/eɪdʒd/', 'adjective'], alone: ['một mình', '/əˈləʊn/', 'adverb'], along: ['dọc theo', '/əˈlɒŋ/', 'preposition'],
+      amber: ['màu hổ phách', '/ˈæmbə/', 'adjective'], autumn: ['mùa thu', '/ˈɔːtəm/', 'noun'], bakery: ['tiệm bánh mì', '/ˈbeɪkəri/', 'noun'],
+      bamboo: ['tre, cây tre', '/ˌbæmˈbuː/', 'noun'], basket: ['cái giỏ', '/ˈbɑːskɪt/', 'noun'], behind: ['phía sau', '/bɪˈhaɪnd/', 'preposition'],
+      bell: ['cái chuông', '/bel/', 'noun'], belong: ['thuộc về', '/bɪˈlɒŋ/', 'verb'], bent: ['bị cong, bẻ cong', '/bent/', 'adjective'],
+      beside: ['bên cạnh', '/bɪˈsaɪd/', 'preposition'], blow: ['thổi', '/bləʊ/', 'verb'], board: ['tấm ván, bảng', '/bɔːd/', 'noun'],
+      boat: ['chiếc thuyền', '/bəʊt/', 'noun'], book: ['cuốn sách', '/bʊk/', 'noun'], bookshop: ['hiệu sách', '/ˈbʊkʃɒp/', 'noun'],
+      borrow: ['mượn', '/ˈbɒrəʊ/', 'verb'], boy: ['cậu bé', '/bɔɪ/', 'noun'], brass: ['đồng thau', '/brɑːs/', 'noun'],
+      bread: ['bánh mì', '/bred/', 'noun'], bridge: ['cây cầu', '/brɪdʒ/', 'noun'], bring: ['mang lại, đem đến', '/brɪŋ/', 'verb'],
+      broadly: ['rạng rỡ, rộng rãi', '/ˈbrɔːdli/', 'adverb'], broken: ['bị hỏng, bị vỡ', '/ˈbrəʊkən/', 'adjective'], build: ['xây dựng, làm ra', '/bɪld/', 'verb'],
+      call: ['gọi', '/kɔːl/', 'verb'], candle: ['cây nến', '/ˈkændl/', 'noun'], carefully: ['cẩn thận', '/ˈkeəfəli/', 'adverb'],
+      carry: ['mang, chứa đựng', '/ˈkæri/', 'verb'], chapter: ['chương (sách)', '/ˈtʃæptə/', 'noun'], check: ['kiểm tra', '/tʃek/', 'verb'],
+      cheerful: ['vui vẻ, tươi tỉnh', '/ˈtʃɪəfl/', 'adjective'], child: ['đứa trẻ', '/tʃaɪld/', 'noun'], children: ['những đứa trẻ', '/ˈtʃɪldrən/', 'noun'],
+      city: ['thành phố', '/ˈsɪti/', 'noun'], clean: ['lau chùi, sạch sẽ', '/kliːn/', 'verb'], clock: ['đồng hồ', '/klɒk/', 'noun'],
+      clockmaker: ['thợ làm/sửa đồng hồ', '/ˈklɒkmeɪkə/', 'noun'], coat: ['áo khoác', '/kəʊt/', 'noun'], coffee: ['cà phê', '/ˈkɒfi/', 'noun'],
+      coin: ['đồng xu', '/kɔɪn/', 'noun'], cold: ['lạnh', '/kəʊld/', 'adjective'], comforting: ['dễ chịu, an ủi', '/ˈkʌmfətɪŋ/', 'adjective'],
+      continue: ['tiếp tục', '/kənˈtɪnjuː/', 'verb'], copper: ['đồng (kim loại)', '/ˈkɒpə/', 'noun'], corner: ['góc', '/ˈkɔːnə/', 'noun'],
+      cotton: ['bông, sợi bông', '/ˈkɒtn/', 'noun'], counter: ['quầy bán hàng', '/ˈkaʊntə/', 'noun'], cover: ['nắp đậy, bìa sách', '/ˈkʌvə/', 'noun'],
+      crooked: ['xiêu vẹo, nguệch ngoạc', '/ˈkrʊkɪd/', 'adjective'], cup: ['cái tách, cốc', '/kʌp/', 'noun'], curiosity: ['sự tò mò', '/ˌkjʊəriˈɒsəti/', 'noun'],
+      curious: ['tò mò, ham học hỏi', '/ˈkjʊəriəs/', 'adjective'], dance: ['nhảy múa, lung linh', '/dɑːns/', 'verb'], dark: ['tối tăm, bóng tối', '/dɑːk/', 'adjective'],
+      dated: ['ghi ngày tháng', '/ˈdeɪtɪd/', 'adjective'], dear: ['thân mến', '/dɪə/', 'adjective'], delight: ['niềm vui thích', '/dɪˈlaɪt/', 'noun'],
+      desk: ['bàn làm việc', '/desk/', 'noun'], discover: ['phát hiện, khám phá', '/dɪˈskʌvə/', 'verb'], doctor: ['bác sĩ', '/ˈdɒktə/', 'noun'],
+      door: ['cánh cửa', '/dɔː/', 'noun'], drink: ['uống', '/drɪŋk/', 'verb'], dust: ['bụi bẩn', '/dʌst/', 'noun'],
+      earlier: ['trước đó', '/ˈɜːliə/', 'adjective'], edge: ['rìa, mép', '/edʒ/', 'noun'], elderly: ['lớn tuổi, cao niên', '/ˈeldəli/', 'adjective'],
+      evening: ['buổi tối', '/ˈiːvnɪŋ/', 'noun'], eye: ['đôi mắt', '/aɪ/', 'noun'], faint: ['mờ nhạt', '/feɪnt/', 'adjective'],
+      faithfully: ['bền bỉ, trung thành', '/ˈfeɪθfəli/', 'adverb'], fall: ['rơi xuống', '/fɔːl/', 'verb'], farmer: ['nông dân', '/ˈfɑːmə/', 'noun'],
+      father: ['người cha', '/ˈfɑːðə/', 'noun'], favorite: ['yêu thích nhất', '/ˈfeɪvərɪt/', 'adjective'], feel: ['cảm thấy', '/fiːl/', 'verb'],
+      filled: ['đầy ắp', '/fɪld/', 'adjective'], find: ['tìm thấy', '/faɪnd/', 'verb'], fishing: ['đánh cá', '/ˈfɪʃɪŋ/', 'noun'],
+      fix: ['sửa chữa', '/fɪks/', 'verb'], fog: ['sương mù', '/fɒɡ/', 'noun'], forest: ['khu rừng', '/ˈfɒrɪst/', 'noun'],
+      forty: ['bốn mươi', '/ˈfɔːti/', 'number'], freeze: ['đóng băng, sững lại', '/friːz/', 'verb'], fresh: ['tươi, mới ra lò', '/freʃ/', 'adjective'],
+      friend: ['người bạn', '/frend/', 'noun'], front: ['mặt trước', '/frʌnt/', 'noun'], gear: ['bánh răng', '/ɡɪə/', 'noun'],
+      gentle: ['dịu dàng, nhẹ nhàng', '/ˈdʒentl/', 'adjective'], gently: ['nhẹ nhàng, khẽ khàng', '/ˈdʒentli/', 'adverb'], gift: ['món quà', '/ɡɪft/', 'noun'],
+      glass: ['kính, thủy tinh', '/ɡlɑːs/', 'noun'], glasses: ['cặp kính mắt', '/ˈɡlɑːsɪz/', 'noun'], glowing: ['tỏa sáng rực rỡ', '/ˈɡləʊɪŋ/', 'adjective'],
+      golden: ['vàng ươm, bằng vàng', '/ˈɡəʊldən/', 'adjective'], green: ['màu xanh lá', '/ɡriːn/', 'adjective'], guide: ['dẫn lối, hướng dẫn', '/ɡaɪd/', 'verb'],
+      habit: ['thói quen', '/ˈhæbɪt/', 'noun'], hair: ['mái tóc', '/heə/', 'noun'], hand: ['bàn tay', '/hænd/', 'noun'],
+      hang: ['treo lên', '/hæŋ/', 'verb'], harbor: ['bến cảng', '/ˈhɑːbə/', 'noun'], heart: ['trái tim', '/hɑːt/', 'noun'],
+      heavy: ['nặng, dữ dội', '/ˈhevi/', 'adjective'], help: ['giúp đỡ', '/help/', 'verb'], hide: ['che giấu, trốn', '/haɪd/', 'verb'],
+      hold: ['cầm, giữ', '/həʊld/', 'verb'], home: ['nhà, quê nhà', '/həʊm/', 'noun'], hot: ['nóng', '/hɒt/', 'adjective'],
+      hour: ['giờ đồng hồ', '/ˈaʊə/', 'noun'], hurry: ['vội vã', '/ˈhʌri/', 'verb'], husband: ['người chồng', '/ˈhʌzbənd/', 'noun'],
+      indoors: ['ở trong nhà', '/ˌɪnˈdɔːz/', 'adverb'], ink: ['mực viết', '/ɪŋk/', 'noun'], inside: ['bên trong', '/ɪnˈsaɪd/', 'preposition'],
+      invite: ['mời', '/ɪnˈvaɪt/', 'verb'], keep: ['giữ lại', '/kiːp/', 'verb'], kindly: ['tử tế, ân cần', '/ˈkaɪndli/', 'adverb'],
+      kindness: ['lòng tốt, sự tử tế', '/ˈkaɪndnəs/', 'noun'], lamp: ['chiếc đèn', '/læmp/', 'noun'], lantern: ['đèn lồng', '/ˈlæntən/', 'noun'],
+      laugh: ['cười lớn', '/lɑːf/', 'verb'], learn: ['học hỏi, nhận ra', '/lɜːn/', 'verb'], leave: ['để lại, rời đi', '/liːv/', 'verb'],
+      letter: ['lá thư, chữ cái', '/ˈletə/', 'noun'], library: ['thư viện', '/ˈlaɪbrəri/', 'noun'], light: ['ánh sáng / thắp sáng', '/laɪt/', 'noun'],
+      line: ['đường thẳng, hàng', '/laɪn/', 'noun'], listen: ['lắng nghe', '/ˈlɪsn/', 'verb'], little: ['nhỏ bé', '/ˈlɪtl/', 'adjective'],
+      live: ['sống', '/lɪv/', 'verb'], loaf: ['ổ bánh mì', '/ləʊf/', 'noun'], loaves: ['những ổ bánh mì', '/ləʊvz/', 'noun'],
+      love: ['yêu thương', '/lʌv/', 'verb'], marry: ['kết hôn', '/ˈmæri/', 'verb'], meet: ['gặp gỡ', '/miːt/', 'verb'],
+      message: ['lời nhắn, thông điệp', '/ˈmesɪdʒ/', 'noun'], midnight: ['nửa đêm', '/ˈmɪdnaɪt/', 'noun'], missing: ['bị thất lạc, thiếu', '/ˈmɪsɪŋ/', 'adjective'],
+      mist: ['màn sương mỏng', '/mɪst/', 'noun'], moment: ['khoảnh khắc', '/ˈməʊmənt/', 'noun'], morning: ['buổi sáng', '/ˈmɔːnɪŋ/', 'noun'],
+      moved: ['xúc động', '/muːvd/', 'adjective'], mug: ['cốc uống nước lớn', '/mʌɡ/', 'noun'], narrow: ['chật hẹp', '/ˈnærəʊ/', 'adjective'],
+      near: ['gần', '/nɪə/', 'preposition'], nearly: ['gần như, suýt', '/ˈnɪəli/', 'adverb'], neat: ['gọn gàng, ngay ngắn', '/niːt/', 'adjective'],
+      neighbor: ['hàng xóm', '/ˈneɪbə/', 'noun'], never: ['chưa bao giờ', '/ˈnevə/', 'adverb'], night: ['ban đêm', '/naɪt/', 'noun'],
+      note: ['mẩu giấy ghi chú', '/nəʊt/', 'noun'], novel: ['tiểu thuyết', '/ˈnɒvl/', 'noun'], oak: ['gỗ sồi', '/əʊk/', 'noun'],
+      often: ['thường xuyên', '/ˈɒfn/', 'adverb'], oil: ['dầu thắp', '/ɔɪl/', 'noun'], old: ['già, cũ', '/əʊld/', 'adjective'],
+      open: ['mở ra', '/ˈəʊpən/', 'verb'], oven: ['lò nướng', '/ˈʌvn/', 'noun'], owner: ['người chủ', '/ˈəʊnə/', 'noun'],
+      paper: ['giấy', '/ˈpeɪpə/', 'noun'], path: ['lối đi nhỏ', '/pɑːθ/', 'noun'], patient: ['kiên nhẫn', '/ˈpeɪʃnt/', 'adjective'],
+      pencil: ['bút chì', '/ˈpensl/', 'noun'], people: ['mọi người', '/ˈpiːpl/', 'noun'], pine: ['cây thông', '/paɪn/', 'noun'],
+      place: ['đặt, để / nơi chốn', '/pleɪs/', 'verb'], pocket: ['túi áo, túi quần', '/ˈpɒkɪt/', 'noun'], pool: ['vầng, vũng nước', '/puːl/', 'noun'],
+      postcard: ['bưu thiếp', '/ˈpəʊstkɑːd/', 'noun'], purple: ['màu tím', '/ˈpɜːpl/', 'adjective'], quiet: ['yên tĩnh', '/ˈkwaɪət/', 'adjective'],
+      quietly: ['nhẹ nhàng, lặng lẽ', '/ˈkwaɪətli/', 'adverb'], quote: ['câu trích dẫn', '/kwəʊt/', 'noun'], railing: ['lan can', '/ˈreɪlɪŋ/', 'noun'],
+      rain: ['cơn mưa', '/reɪn/', 'noun'], rainy: ['có mưa', '/ˈreɪni/', 'adjective'], rattle: ['rung lắc kêu lách cách', '/ˈrætl/', 'verb'],
+      reach: ['đến nơi, chạm tới', '/riːtʃ/', 'verb'], read: ['đọc', '/riːd/', 'verb'], reader: ['độc giả', '/ˈriːdə/', 'noun'],
+      realize: ['nhận ra', '/ˈrɪəlaɪz/', 'verb'], receive: ['nhận được', '/rɪˈsiːv/', 'verb'], repair: ['sửa chữa', '/rɪˈpeə/', 'verb'],
+      rest: ['nghỉ ngơi, nằm yên', '/rest/', 'verb'], return: ['quay trở về', '/rɪˈtɜːn/', 'verb'], rhythm: ['nhịp điệu', '/ˈrɪðəm/', 'noun'],
+      ring: ['reo, rung chuông', '/rɪŋ/', 'verb'], river: ['dòng sông', '/ˈrɪvə/', 'noun'], road: ['con đường', '/rəʊd/', 'noun'],
+      roll: ['cuộn qua, lăn', '/rəʊl/', 'verb'], room: ['căn phòng', '/ruːm/', 'noun'], rusty: ['rỉ sét', '/ˈrʌsti/', 'adjective'],
+      safely: ['an toàn', '/ˈseɪfli/', 'adverb'], saturday: ['thứ Bảy', '/ˈsætədeɪ/', 'noun'], shelf: ['kệ sách', '/ʃelf/', 'noun'],
+      shoe: ['chiếc giày', '/ʃuː/', 'noun'], shop: ['cửa tiệm', '/ʃɒp/', 'noun'], short: ['ngắn', '/ʃɔːt/', 'adjective'],
+      show: ['hiển thị, cho thấy', '/ʃəʊ/', 'verb'], sick: ['bị ốm', '/sɪk/', 'adjective'], side: ['phía, bờ bên kia', '/saɪd/', 'noun'],
+      silence: ['sự im lặng', '/ˈsaɪləns/', 'noun'], silver: ['bằng bạc, màu bạc', '/ˈsɪlvə/', 'adjective'], simple: ['đơn giản, giản dị', '/ˈsɪmpl/', 'adjective'],
+      simply: ['chỉ đơn giản là', '/ˈsɪmpli/', 'adverb'], slip: ['trượt, tuột ra', '/slɪp/', 'verb'], small: ['nhỏ bé', '/smɔːl/', 'adjective'],
+      smell: ['mùi hương', '/smel/', 'noun'], smile: ['mỉm cười', '/smaɪl/', 'verb'], soft: ['mềm mại, nhẹ nhàng', '/sɒft/', 'adjective'],
+      softly: ['khẽ khàng', '/ˈsɒftli/', 'adverb'], sometimes: ['đôi khi', '/ˈsʌmtaɪmz/', 'adverb'], spot: ['nhận ra, nhìn thấy', '/spɒt/', 'verb'],
+      stamp: ['dấu mộc, con tem', '/stæmp/', 'noun'], stay: ['ở lại', '/steɪ/', 'verb'], steadily: ['đều đặn, vững vàng', '/ˈstedɪli/', 'adverb'],
+      steady: ['ổn định, đều đặn', '/ˈstedi/', 'adjective'], step: ['bước chân / bậc thềm', '/step/', 'noun'], stiff: ['cứng cáp', '/stɪf/', 'adjective'],
+      still: ['vẫn còn, yên tĩnh', '/stɪl/', 'adverb'], stone: ['hòn đá', '/stəʊn/', 'noun'], stop: ['dừng lại', '/stɒp/', 'verb'],
+      stormy: ['giông bão', '/ˈstɔːmi/', 'adjective'], story: ['câu chuyện', '/ˈstɔːri/', 'noun'], street: ['con phố', '/striːt/', 'noun'],
+      string: ['sợi dây', '/strɪŋ/', 'noun'], strip: ['thanh, dải mỏng', '/strɪp/', 'noun'], strong: ['chắc chắn, mạnh mẽ', '/strɒŋ/', 'adjective'],
+      suddenly: ['đột nhiên, bỗng nhiên', '/ˈsʌdənli/', 'adverb'], sunny: ['có nắng', '/ˈsʌni/', 'adjective'], sunset: ['hoàng hôn', '/ˈsʌnset/', 'noun'],
+      tap: ['gõ nhẹ', '/tæp/', 'verb'], tea: ['trà', '/tiː/', 'noun'], thank: ['cảm ơn', '/θæŋk/', 'verb'],
+      thick: ['dày đặc', '/θɪk/', 'adjective'], thin: ['gầy gò, mỏng', '/θɪn/', 'adjective'], tick: ['kêu tích tắc', '/tɪk/', 'verb'],
+      tie: ['buộc chặt', '/taɪ/', 'verb'], tighter: ['chặt hơn', '/ˈtaɪtə/', 'adverb'], time: ['thời gian, đúng lúc', '/taɪm/', 'noun'],
+      tiny: ['nhỏ xíu', '/ˈtaɪni/', 'adjective'], together: ['cùng nhau', '/təˈɡeðə/', 'adverb'], tomorrow: ['ngày mai', '/təˈmɒrəʊ/', 'noun'],
+      tool: ['dụng cụ', '/tuːl/', 'noun'], toward: ['về phía', '/təˈwɔːd/', 'preposition'], town: ['thị trấn, thành phố', '/taʊn/', 'noun'],
+      trace: ['dấu vết', '/treɪs/', 'noun'], traveler: ['lữ khách, người qua đường', '/ˈtrævələ/', 'noun'], tuesday: ['thứ Ba', '/ˈtjuːzdeɪ/', 'noun'],
+      university: ['trường đại học', '/ˌjuːnɪˈvɜːsəti/', 'noun'], unlock: ['mở khóa', '/ʌnˈlɒk/', 'verb'], village: ['ngôi làng', '/ˈvɪlɪdʒ/', 'noun'],
+      villager: ['dân làng', '/ˈvɪlɪdʒə/', 'noun'], voice: ['giọng nói', '/vɔɪs/', 'noun'], walk: ['đi bộ', '/wɔːk/', 'verb'],
+      warm: ['ấm áp / sưởi ấm', '/wɔːm/', 'adjective'], watch: ['đồng hồ đeo tay / bỏ túi', '/wɒtʃ/', 'noun'], water: ['nước', '/ˈwɔːtə/', 'noun'],
+      week: ['tuần lễ', '/wiːk/', 'noun'], wet: ['ướt', '/wet/', 'adjective'], wheel: ['bánh xe, bánh răng', '/wiːl/', 'noun'],
+      whisper: ['thì thầm', '/ˈwɪspə/', 'verb'], white: ['màu trắng', '/waɪt/', 'adjective'], whole: ['toàn bộ', '/həʊl/', 'adjective'],
+      wind: ['cơn gió', '/wɪnd/', 'noun'], window: ['cửa sổ', '/ˈwɪndəʊ/', 'noun'], winter: ['mùa đông', '/ˈwɪntə/', 'noun'],
+      woman: ['người phụ nữ', '/ˈwʊmən/', 'noun'], wooden: ['bằng gỗ', '/ˈwʊdn/', 'adjective'], wool: ['len', '/wʊl/', 'noun'],
+      work: ['làm việc', '/wɜːk/', 'verb'], worn: ['sờn cũ', '/wɔːn/', 'adjective'], worry: ['lo lắng', '/ˈwʌri/', 'verb'],
+      wrap: ['bao phủ, gói lại', '/ræp/', 'verb'], write: ['viết', '/raɪt/', 'verb'], year: ['năm', '/jɪə/', 'noun'],
+      yellow: ['màu vàng', '/ˈjeləʊ/', 'adjective'], young: ['trẻ tuổi', '/jʌŋ/', 'adjective']
+    };
+
+    const IRREGULAR_MAP = {
+      stood: 'stand', lit: 'light', stepped: 'step', rang: 'ring', held: 'hold',
+      stopped: 'stop', kept: 'keep', began: 'begin', sat: 'sit', written: 'write',
+      made: 'make', lived: 'live', hurried: 'hurry', turned: 'turn', stayed: 'stay',
+      built: 'build', hung: 'hang', laughed: 'laugh', told: 'tell', tied: 'tie',
+      came: 'come', spotted: 'spot', reached: 'reach', brought: 'bring', learned: 'learn',
+      borrowed: 'borrow', carried: 'carry', felt: 'feel', showed: 'show', left: 'leave',
+      checked: 'check', received: 'receive', discovered: 'discover', froze: 'freeze',
+      smiled: 'smile', called: 'call', married: 'marry', opened: 'open', loved: 'love',
+      invited: 'invite', dropped: 'drop', tapped: 'tap', repaired: 'repair',
+      wrapped: 'wrap', unlocked: 'unlock', found: 'find', warmed: 'warm',
+      worried: 'worry', slipped: 'slip', rolled: 'roll', hid: 'hide',
+      walked: 'walk', rattled: 'rattle', rested: 'rest', waited: 'wait',
+      placed: 'place', looked: 'look', whispered: 'whisper', listened: 'listen',
+      danced: 'dance', cried: 'cry', caught: 'catch', bought: 'buy', taught: 'teach',
+      thought: 'think', wrote: 'write', read: 'read', took: 'take', spoke: 'speak',
+      broken: 'break', bent: 'bend', worn: 'wear', filled: 'fill', covered: 'cover',
+      cleaned: 'clean', dated: 'date', moved: 'move'
+    };
+
+    const STORAGE_STORIES = 'trangdoc_custom_stories_v1';
+    const STORAGE_VOCAB = 'trangdoc_vocab_v1';
+    const STORAGE_PROGRESS = 'trangdoc_progress_v1';
+    const STORAGE_THEME = 'trangdoc_theme';
+    const STORAGE_SIZE = 'trangdoc_font_size';
+    const STORAGE_DICT = 'trangdoc_dict_cache_v1';
+
+    function safeGet(key, fallback) {
+      try {
+        const val = localStorage.getItem(key);
+        return val !== null ? val : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeSet(key, value) {
+      try {
+        localStorage.setItem(key, value);
+      } catch (e) {}
+    }
+
+    function safeReadJson(key, fallback) {
+      try {
+        const raw = safeGet(key, '');
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return parsed !== null && parsed !== undefined ? parsed : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    const loadedCustom = safeReadJson(STORAGE_STORIES, []);
+    const loadedVocab = safeReadJson(STORAGE_VOCAB, []);
+    const loadedProgress = safeReadJson(STORAGE_PROGRESS, {});
+    const loadedDict = safeReadJson(STORAGE_DICT, {});
+    const loadedSize = Number(safeGet(STORAGE_SIZE, '19'));
+
+    const state = {
+      tab: 'library',
+      customStories: Array.isArray(loadedCustom) ? loadedCustom : [],
+      vocab: Array.isArray(loadedVocab) ? loadedVocab : [],
+      progress: loadedProgress && typeof loadedProgress === 'object' ? loadedProgress : {},
+      dictCache: loadedDict && typeof loadedDict === 'object' ? loadedDict : {},
+      activeStoryId: null,
+      editingStoryId: null,
+      confirmDeleteStoryId: null,
+      fontSize: Number.isFinite(loadedSize) && loadedSize >= 15 && loadedSize <= 28 ? loadedSize : 19,
+      showVi: false,
+      rate: 1.0,
+      reading: false,
+      paused: false,
+      sentIndex: -1,
+      sentences: [],
+      viSentences: {},
+      activeLookup: null,
+      lookupToken: 0,
+      vocabMode: 'list', // 'list' | 'flashcard'
+      vocabFilter: 'all', // 'all' | 'learning' | 'mastered'
+      vocabQuery: '',
+      flashIndex: 0,
+      flashFlipped: false,
+      flashOrder: null
+    };
+
+    function saveData() {
+      safeSet(STORAGE_STORIES, JSON.stringify(state.customStories));
+      safeSet(STORAGE_VOCAB, JSON.stringify(state.vocab));
+      safeSet(STORAGE_PROGRESS, JSON.stringify(state.progress));
+      updateVocabCount();
+    }
+
+    function saveDictCache() {
+      try {
+        const entries = Object.entries(state.dictCache).slice(-250);
+        const trimmed = {};
+        entries.forEach(function (pair) { trimmed[pair[0]] = pair[1]; });
+        state.dictCache = trimmed;
+        safeSet(STORAGE_DICT, JSON.stringify(trimmed));
+      } catch (e) {}
+    }
+
+    function updateVocabCount() {
+      const el = document.getElementById('vocab-count');
+      if (el) el.textContent = state.vocab.length ? '(' + state.vocab.length + ')' : '';
+    }
+
+    function escapeHtml(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    function applyTheme() {
+      const saved = safeGet(STORAGE_THEME, '');
+      const isDark = saved === 'dark' || (!saved && document.documentElement.classList.contains('dark'));
+      document.documentElement.classList.toggle('dark', isDark);
+      const label = document.getElementById('theme-label');
+      const icon = document.getElementById('theme-icon');
+      if (label) label.textContent = isDark ? 'Sáng' : 'Tối';
+      if (icon) {
+        icon.innerHTML = isDark
+          ? '<svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
+          : '<svg class="w-3.5 h-3.5 text-[#57534E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+      }
+    }
+
+    function toggleTheme() {
+      const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+      safeSet(STORAGE_THEME, next);
+      applyTheme();
+    }
+
+    function allStories() {
+      return state.customStories.concat(BUILT_IN);
+    }
+
+    function findStory(id) {
+      return allStories().find(function (s) { return s.id === id; }) || null;
+    }
+
+    function countWords(pArr) {
+      return (pArr || []).reduce(function (acc, p) {
+        return acc + String(p.en || '').trim().split(/\s+/).filter(Boolean).length;
+      }, 0);
+    }
+
+    function splitSentences(text) {
+      const normalized = String(text || '').replace(/\s+/g, ' ').trim();
+      if (!normalized) return [];
+      const safe = normalized.replace(/\b(Mr|Mrs|Ms|Dr|St|Prof)\./gi, '$1__DOT__');
+      const m = safe.match(/[^.!?]+[.!?]+["”']?|[^.!?]+$/g) || [normalized];
+      return m.map(function (s) {
+        return s.replace(/__DOT__/g, '.').trim();
+      }).filter(Boolean);
+    }
+
+    function countStorySentences(story) {
+      return (story.paragraphs || []).reduce(function (acc, p) {
+        return acc + splitSentences(p.en).length;
+      }, 0);
+    }
+
+    function cleanWord(raw) {
+      return String(raw || '')
+        .replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g, '')
+        .replace(/’/g, "'")
+        .replace(/'s$/i, '')
+        .trim();
+    }
+
+    function lookupOffline(word) {
+      const w = cleanWord(word).toLowerCase();
+      if (!w) return null;
+
+      const candidates = [w];
+      if (IRREGULAR_MAP[w]) candidates.push(IRREGULAR_MAP[w]);
+      if (w.endsWith('ies') && w.length > 4) candidates.push(w.slice(0, -3) + 'y');
+      if (w.endsWith('es') && w.length > 4) candidates.push(w.slice(0, -2));
+      if (w.endsWith('s') && w.length > 3) candidates.push(w.slice(0, -1));
+      if (w.endsWith('ing') && w.length > 5) {
+        candidates.push(w.slice(0, -3));
+        candidates.push(w.slice(0, -3) + 'e');
+        if (w[w.length - 4] === w[w.length - 5]) candidates.push(w.slice(0, -4));
+      }
+      if (w.endsWith('ed') && w.length > 4) {
+        candidates.push(w.slice(0, -2));
+        candidates.push(w.slice(0, -1));
+        if (w[w.length - 3] === w[w.length - 4]) candidates.push(w.slice(0, -3));
+      }
+      if (w.endsWith('ly') && w.length > 4) candidates.push(w.slice(0, -2));
+      if (w.endsWith('er') && w.length > 4) {
+        candidates.push(w.slice(0, -2));
+        candidates.push(w.slice(0, -1));
+      }
+
+      for (let i = 0; i < candidates.length; i++) {
+        const hit = OFFLINE_DICT[candidates[i]];
+        if (hit) {
+          return {
+            word: cleanWord(word),
+            vi: hit[0],
+            phonetic: hit[1],
+            pos: hit[2],
+            source: 'offline'
+          };
+        }
+      }
+      return null;
+    }
+
+    function pickEnglishVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = speechSynthesis.getVoices() || [];
+      return (
+        voices.find(function (v) { return /Google US English|Samantha|Daniel|Microsoft Aria/i.test(v.name) && v.lang.toLowerCase().startsWith('en'); }) ||
+        voices.find(function (v) { return v.lang.toLowerCase() === 'en-us'; }) ||
+        voices.find(function (v) { return v.lang.toLowerCase().startsWith('en'); }) ||
+        null
+      );
+    }
+
+    function speakText(text, rate, onend, onerror) {
+      if (!('speechSynthesis' in window)) return false;
+      try {
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US';
+        u.rate = rate || 0.92;
+        const v = pickEnglishVoice();
+        if (v) {
+          u.voice = v;
+          u.lang = v.lang;
+        }
+        if (onend) u.onend = onend;
+        if (onerror) u.onerror = onerror;
+        speechSynthesis.speak(u);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function saveReadingProgress(storyId, sentIndex, paraIndex, totalSents) {
+      if (!storyId || totalSents <= 0) return;
+      const clamped = Math.max(0, Math.min(sentIndex, totalSents - 1));
+      state.progress[storyId] = {
+        sentIndex: clamped,
+        paraIndex: Math.max(0, paraIndex),
+        totalSents: totalSents,
+        percent: Math.round(((clamped + 1) / totalSents) * 100),
+        updatedAt: Date.now()
+      };
+      safeSet(STORAGE_PROGRESS, JSON.stringify(state.progress));
+    }
+
+    function resetReadingProgress(storyId) {
+      delete state.progress[storyId];
+      safeSet(STORAGE_PROGRESS, JSON.stringify(state.progress));
+      const s = findStory(storyId);
+      if (s && state.activeStoryId === storyId) {
+        stopReading();
+        renderReader(s);
+      }
+    }
+
+    function stopReading() {
+      if ('speechSynthesis' in window) {
+        try { speechSynthesis.cancel(); } catch (e) {}
+      }
+      state.reading = false;
+      state.paused = false;
+      state.sentIndex = -1;
+      document.querySelectorAll('.sent-active').forEach(function (el) { el.classList.remove('sent-active'); });
+      const btn = document.getElementById('read-btn');
+      if (btn) btn.textContent = 'Đọc toàn bài';
+      const stopBtn = document.getElementById('stop-btn');
+      if (stopBtn) stopBtn.classList.add('hidden');
+    }
+
+    function hidePopup() {
+      const popup = document.getElementById('word-popup');
+      if (popup) popup.classList.add('hidden');
+      document.querySelectorAll('.word-active').forEach(function (el) { el.classList.remove('word-active'); });
+      state.activeLookup = null;
+    }
+
+    function switchTab(tab) {
+      stopReading();
+      hidePopup();
+      state.tab = tab;
+      state.activeStoryId = null;
+      if (tab !== 'add') state.editingStoryId = null;
+      state.confirmDeleteStoryId = null;
+
+      ['library', 'reader', 'add', 'vocab'].forEach(function (id) {
+        const sec = document.getElementById('view-' + id);
+        if (sec) sec.classList.toggle('hidden', id !== tab);
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        const active = btn.dataset.tab === tab;
+        btn.className = 'tab-btn whitespace-nowrap shrink-0 py-1.5 border-b-2 transition-colors ' +
+          (active
+            ? 'border-[#0F766E] text-[#0F766E] dark:border-[#2DD4BF] dark:text-[#5EEAD4]'
+            : 'border-transparent text-[#57534E] hover:text-[#1C1917] dark:text-[#B5AFA5] dark:hover:text-[#F5F3EE]');
+      });
+
+      if (tab === 'library') renderLibrary();
+      if (tab === 'add') renderAdd();
+      if (tab === 'vocab') renderVocab();
+      window.scrollTo(0, 0);
+    }
+
+    function renderLibrary() {
+      const el = document.getElementById('view-library');
+      if (!el) return;
+      const stories = allStories();
+      const cards = stories.map(function (s) {
+        const wc = countWords(s.paragraphs);
+        const totalSents = countStorySentences(s);
+        const prog = state.progress[s.id];
+        const hasProg = prog && prog.sentIndex >= 0 && prog.totalSents > 0;
+        const pct = hasProg ? Math.min(100, Math.round(((prog.sentIndex + 1) / totalSents) * 100)) : 0;
+        const isConfirming = state.confirmDeleteStoryId === s.id;
+
+        const progMeta = hasProg
+          ? ' · <span class="text-[#0F766E] dark:text-[#5EEAD4] font-medium">' + (pct >= 100 ? 'Đã đọc xong' : 'Đã đọc ' + pct + '%') + '</span>'
+          : '';
+
+        const progBar = hasProg
+          ? '<div class="mt-3 h-1 w-full rounded-full bg-[#EFECE5] dark:bg-[#2C2822] overflow-hidden"><div class="h-full rounded-full bg-[#0F766E] dark:bg-[#2DD4BF]" style="width:' + pct + '%"></div></div>'
+          : '';
+
+        let customActions = '';
+        if (s.isCustom) {
+          if (isConfirming) {
+            customActions =
+              '<div class="flex items-center gap-2 text-xs">' +
+              '<button type="button" data-action="confirm-del" data-id="' + escapeHtml(s.id) + '" class="px-2.5 py-1 rounded-md bg-red-600 text-white font-medium hover:bg-red-700">Xác nhận</button>' +
+              '<button type="button" data-action="cancel-del" class="px-2 py-1 text-[#57534E] dark:text-[#C7C2B8] hover:underline">Hủy</button>' +
+              '</div>';
+          } else {
+            customActions =
+              '<div class="flex items-center gap-3 text-xs">' +
+              '<button type="button" data-action="edit-story" data-id="' + escapeHtml(s.id) + '" class="text-[#57534E] dark:text-[#C7C2B8] hover:text-[#0F766E] dark:hover:text-[#5EEAD4] font-medium">Sửa</button>' +
+              '<button type="button" data-action="ask-del" data-id="' + escapeHtml(s.id) + '" class="text-red-600 dark:text-red-400 hover:underline font-medium">Xóa</button>' +
+              '</div>';
+          }
+        }
+
+        const readLabel = hasProg && pct < 100 ? 'Đọc tiếp' : 'Đọc ngay';
+
+        return (
+          '<article class="bg-white dark:bg-[#1D1B18] border border-[#E6E2DA] dark:border-[#332F29] rounded-xl overflow-hidden flex flex-col">' +
+            '<button type="button" data-action="open-story" data-id="' + escapeHtml(s.id) + '" class="h-36 w-full bg-gradient-to-br ' + escapeHtml(s.coverGradient || 'from-[#163B3A] to-[#2B3D30]') + ' flex items-center justify-center p-6 text-white text-center hover:opacity-95 transition-opacity">' +
+              '<span class="font-serif text-xl font-medium leading-snug">' + escapeHtml(s.title) + '</span>' +
+            '</button>' +
+            '<div class="p-5 flex-1 flex flex-col">' +
+              '<div class="text-xs text-[#78716C] dark:text-[#9A948A] tabular-nums mb-2">' +
+                '<span class="font-medium text-[#0F766E] dark:text-[#5EEAD4]">' + escapeHtml(s.level) + '</span>' +
+                ' · ' + wc + ' từ · ' + escapeHtml(s.genre || 'Truyện của bạn') + progMeta +
+              '</div>' +
+              '<h2 class="font-serif text-lg font-semibold leading-snug mb-2">' +
+                '<button type="button" data-action="open-story" data-id="' + escapeHtml(s.id) + '" class="text-left hover:text-[#0F766E] dark:hover:text-[#5EEAD4] transition-colors">' + escapeHtml(s.title) + '</button>' +
+              '</h2>' +
+              '<p class="text-sm text-[#57534E] dark:text-[#C7C2B8] leading-relaxed flex-1">' + escapeHtml(s.summary) + '</p>' +
+              progBar +
+              '<div class="mt-4 pt-4 border-t border-[#F0EDE6] dark:border-[#2C2822] flex items-center justify-between gap-2">' +
+                '<button type="button" data-action="open-story" data-id="' + escapeHtml(s.id) + '" class="px-4 py-2 text-sm font-medium rounded-lg bg-[#0F766E] text-white hover:bg-[#115E59] whitespace-nowrap transition-colors">' + readLabel + '</button>' +
+                customActions +
+              '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join('');
+
+      el.innerHTML =
+        '<div class="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#E6E2DA] dark:border-[#332F29] pb-6">' +
+          '<div class="max-w-2xl">' +
+            '<h1 class="font-serif text-3xl font-semibold tracking-tight mb-2">Thư viện truyện A2–B1</h1>' +
+            '<p class="text-sm leading-relaxed text-[#57534E] dark:text-[#C7C2B8]">Chọn một câu chuyện để luyện đọc. Chạm vào bất kỳ từ tiếng Anh nào để nghe phát âm, tra nghĩa tiếng Việt (hoạt động cả ngoại tuyến với bộ từ cơ bản) và lưu vào sổ tay.</p>' +
+            '<p class="mt-2 text-xs text-[#78716C] dark:text-[#9A948A] tabular-nums">' + stories.length + ' truyện · ' + state.customStories.length + ' tự thêm · ' + state.vocab.length + ' từ đã lưu</p>' +
+          '</div>' +
+          '<button type="button" onclick="switchTab(\'add\')" class="self-start sm:self-auto px-4 py-2 text-sm font-medium rounded-lg border border-[#D6D3CD] dark:border-[#3D3830] bg-white dark:bg-[#1D1B18] hover:bg-[#F2F0EC] dark:hover:bg-[#26231F] whitespace-nowrap shrink-0">+ Thêm truyện mới</button>' +
+        '</div>' +
+        '<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">' + cards + '</div>';
+    }
+
+    function openStory(id) {
+      const s = findStory(id);
+      if (!s) return;
+      stopReading();
+      hidePopup();
+      state.activeStoryId = id;
+      state.showVi = false;
+      state.sentences = [];
+      ['library', 'add', 'vocab'].forEach(function (k) {
+        document.getElementById('view-' + k).classList.add('hidden');
+      });
+      document.getElementById('view-reader').classList.remove('hidden');
+      renderReader(s);
+      window.scrollTo(0, 0);
+    }
+
+    function editStory(id) {
+      const s = state.customStories.find(function (x) { return x.id === id; });
+      if (!s) return;
+      state.editingStoryId = id;
+      state.activeStoryId = null;
+      ['library', 'reader', 'vocab'].forEach(function (k) {
+        document.getElementById('view-' + k).classList.add('hidden');
+      });
+      document.getElementById('view-add').classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        const active = btn.dataset.tab === 'add';
+        btn.className = 'tab-btn whitespace-nowrap shrink-0 py-1.5 border-b-2 transition-colors ' +
+          (active ? 'border-[#0F766E] text-[#0F766E] dark:border-[#2DD4BF] dark:text-[#5EEAD4]' : 'border-transparent text-[#57534E] dark:text-[#B5AFA5]');
+      });
+      renderAdd();
+      window.scrollTo(0, 0);
+    }
+
+    function deleteStory(id) {
+      state.customStories = state.customStories.filter(function (s) { return s.id !== id; });
+      delete state.progress[id];
+      state.confirmDeleteStoryId = null;
+      saveData();
+      renderLibrary();
+    }
+
+    function renderReader(s) {
+      const container = document.getElementById('view-reader');
+      if (!container) return;
+      state.sentences = [];
+      const savedSet = new Set(state.vocab.map(function (v) { return v.word.toLowerCase(); }));
+      const prog = state.progress[s.id];
+      const bookmarkedIdx = prog && Number.isFinite(prog.sentIndex) ? prog.sentIndex : -1;
+
+      const bodyHtml = s.paragraphs.map(function (p, pi) {
+        const sents = splitSentences(p.en);
+        const sentHtml = sents.map(function (sent) {
+          const idx = state.sentences.length;
+          state.sentences.push({ text: sent, paraIndex: pi });
+          const isBookmarked = idx === bookmarkedIdx && !state.reading;
+          const words = sent.split(/(\s+)/).map(function (tok) {
+            if (!tok.trim()) return tok;
+            const c = cleanWord(tok);
+            if (!c) return escapeHtml(tok);
+            const isSaved = savedSet.has(c.toLowerCase());
+            return '<span class="word-token' + (isSaved ? ' word-saved' : '') + '" data-word="' + escapeHtml(c) + '" data-sent="' + escapeHtml(sent) + '" data-sidx="' + idx + '" data-pidx="' + pi + '" onclick="onWordClick(event, this)">' + escapeHtml(tok) + '</span>';
+          }).join('');
+          return '<span class="sent-span' + (isBookmarked ? ' sent-bookmark' : '') + '" data-idx="' + idx + '">' + words + '</span> ';
+        }).join('');
+
+        let viText = '';
+        if (state.showVi) {
+          if (p.vi) {
+            viText = escapeHtml(p.vi);
+          } else if (state.viSentences[s.id + '_' + pi]) {
+            viText = escapeHtml(state.viSentences[s.id + '_' + pi]);
+          } else {
+            viText = 'Đang dịch tiếng Việt...';
+          }
+        }
+        const viBlock = state.showVi
+          ? '<p id="vi-p-' + pi + '" class="mt-2.5 text-sm leading-relaxed text-[#44403C] dark:text-[#D6D1C7] bg-[#F2F0EC] dark:bg-[#1D1B18] border border-[#E6E2DA] dark:border-[#2C2822] rounded-lg px-4 py-2.5">' + viText + '</p>'
+          : '';
+
+        return (
+          '<div class="mb-7 group">' +
+            '<div class="flex items-start gap-2">' +
+              '<p class="font-serif flex-1 leading-[1.88]" style="font-size:' + state.fontSize + 'px">' + sentHtml + '</p>' +
+              '<button type="button" data-read-para="' + pi + '" onclick="readFromParagraph(' + pi + ')" title="Đọc từ đoạn ' + (pi + 1) + '" aria-label="Đọc từ đoạn ' + (pi + 1) + '" class="mt-1.5 shrink-0 p-1.5 rounded-lg text-[#9A948A] hover:text-[#0F766E] dark:hover:text-[#5EEAD4] hover:bg-[#F2F0EC] dark:hover:bg-[#26231F] transition-colors">' +
+                '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>' +
+              '</button>' +
+            '</div>' +
+            viBlock +
+          '</div>'
+        );
+      }).join('');
+
+      const totalSents = state.sentences.length;
+      const resumeBanner = prog && prog.sentIndex > 0 && prog.sentIndex < totalSents
+        ? '<div class="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#E6E2DA] dark:border-[#332F29] bg-white dark:bg-[#1D1B18] px-4 py-2.5 text-xs">' +
+            '<span class="text-[#57534E] dark:text-[#C7C2B8]">Bạn đang đọc dở đến <strong class="text-[#1C1917] dark:text-[#F5F3EE] tabular-nums">câu ' + (prog.sentIndex + 1) + '/' + totalSents + '</strong> (đoạn ' + (prog.paraIndex + 1) + ').</span>' +
+            '<div class="flex items-center gap-3">' +
+              '<button type="button" onclick="resumeFromBookmark()" class="font-semibold text-[#0F766E] dark:text-[#5EEAD4] hover:underline">Đọc tiếp</button>' +
+              '<button type="button" onclick="resetReadingProgress(\'' + escapeHtml(s.id) + '\')" class="text-[#78716C] hover:underline">Đặt lại</button>' +
+            '</div>' +
+          '</div>'
+        : '';
+
+      const editBtn = s.isCustom
+        ? '<button type="button" onclick="editStory(\'' + escapeHtml(s.id) + '\')" class="text-xs font-medium text-[#57534E] dark:text-[#C7C2B8] hover:text-[#0F766E] dark:hover:text-[#5EEAD4]">Sửa truyện</button>'
+        : '';
+
+      const speedPresets = [0.7, 1.0, 1.2].map(function (val) {
+        const active = Math.abs(state.rate - val) < 0.05;
+        return '<button type="button" onclick="setRate(' + val + ')" class="px-1.5 py-0.5 rounded text-[11px] font-medium tabular-nums ' +
+          (active ? 'bg-[#0F766E]/15 text-[#0F766E] dark:bg-[#2DD4BF]/20 dark:text-[#5EEAD4]' : 'text-[#78716C] hover:text-[#1C1917] dark:hover:text-white') +
+          '">' + val.toFixed(1) + 'x</button>';
+      }).join('');
+
+      container.innerHTML =
+        '<div class="flex items-center justify-between gap-4 mb-4">' +
+          '<button type="button" onclick="switchTab(\'library\')" class="text-sm font-medium text-[#57534E] dark:text-[#C7C2B8] hover:text-[#0F766E] dark:hover:text-[#5EEAD4]">← Quay lại thư viện</button>' +
+          editBtn +
+        '</div>' +
+        '<div class="max-w-3xl mx-auto">' +
+          '<div class="text-xs text-[#78716C] dark:text-[#9A948A] tabular-nums mb-2">' +
+            '<span class="font-medium text-[#0F766E] dark:text-[#5EEAD4]">' + escapeHtml(s.level) + '</span>' +
+            ' · ' + countWords(s.paragraphs) + ' từ · ' + escapeHtml(s.genre || 'Truyện của bạn') +
+          '</div>' +
+          '<h1 class="font-serif text-3xl sm:text-4xl font-semibold tracking-tight mb-5">' + escapeHtml(s.title) + '</h1>' +
+          resumeBanner +
+          '<div class="sticky top-14 z-20 mb-7 p-2.5 sm:p-3 rounded-xl bg-[#F2F0EC]/95 dark:bg-[#1D1B18]/95 backdrop-blur border border-[#E6E2DA] dark:border-[#332F29] flex flex-wrap items-center gap-2.5 sm:gap-3 text-sm">' +
+            '<button id="read-btn" type="button" onclick="toggleReadAll()" class="px-3.5 py-1.5 rounded-lg bg-[#0F766E] text-white text-xs sm:text-sm font-medium hover:bg-[#115E59] whitespace-nowrap">' +
+              (state.reading ? (state.paused ? 'Tiếp tục' : 'Tạm dừng') : 'Đọc toàn bài') +
+            '</button>' +
+            '<button id="stop-btn" type="button" onclick="stopReading()" class="' + (state.reading ? '' : 'hidden ') + 'px-3 py-1.5 rounded-lg border border-[#D6D3CD] dark:border-[#444038] bg-white dark:bg-[#26231F] text-xs font-medium whitespace-nowrap">Dừng</button>' +
+            '<label class="flex items-center gap-2 text-xs text-[#57534E] dark:text-[#C7C2B8]">' +
+              '<span class="whitespace-nowrap">Tốc độ: <strong id="rate-label" class="tabular-nums text-[#1C1917] dark:text-[#F5F3EE]">' + state.rate.toFixed(1) + 'x</strong></span>' +
+              '<input id="rate-slider" type="range" min="0.7" max="1.2" step="0.1" value="' + state.rate + '" oninput="setRate(this.value)" class="speed-slider w-20" />' +
+            '</label>' +
+            '<div class="hidden sm:flex items-center gap-1">' + speedPresets + '</div>' +
+            '<div class="flex items-center gap-1 ml-auto">' +
+              '<button type="button" onclick="changeFont(-2)" aria-label="Giảm cỡ chữ" class="px-2.5 py-1 rounded border border-[#D6D3CD] dark:border-[#444038] bg-white dark:bg-[#26231F] text-xs font-semibold">A-</button>' +
+              '<span class="text-xs w-9 text-center tabular-nums text-[#78716C] dark:text-[#9A948A]">' + state.fontSize + 'px</span>' +
+              '<button type="button" onclick="changeFont(2)" aria-label="Tăng cỡ chữ" class="px-2.5 py-1 rounded border border-[#D6D3CD] dark:border-[#444038] bg-white dark:bg-[#26231F] text-xs font-semibold">A+</button>' +
+            '</div>' +
+            '<button type="button" onclick="toggleVi()" class="px-3 py-1.5 rounded-lg border text-xs font-medium whitespace-nowrap ' +
+              (state.showVi ? 'border-[#0F766E] bg-[#0F766E]/10 text-[#0F766E] dark:border-[#2DD4BF] dark:text-[#5EEAD4]' : 'border-[#D6D3CD] dark:border-[#444038] bg-white dark:bg-[#26231F]') +
+              '">' + (state.showVi ? 'Ẩn dịch Việt' : 'Hiện dịch Việt') + '</button>' +
+          '</div>' +
+          '<article class="max-w-[68ch] mx-auto">' + bodyHtml + '</article>' +
+          '<div class="mt-8 pt-6 border-t border-[#E6E2DA] dark:border-[#332F29] flex flex-wrap items-center justify-between gap-3 text-xs text-[#78716C] dark:text-[#9A948A]">' +
+            '<span>Tiến độ đọc được lưu tự động trên trình duyệt.</span>' +
+            '<button type="button" onclick="markStoryComplete(\'' + escapeHtml(s.id) + '\')" class="px-3 py-1.5 rounded-lg border border-[#D6D3CD] dark:border-[#3D3830] text-[#1C1917] dark:text-[#F5F3EE] hover:bg-[#F2F0EC] dark:hover:bg-[#26231F] font-medium">Đánh dấu đã đọc xong</button>' +
+          '</div>' +
+        '</div>';
+
+      if (state.showVi) {
+        s.paragraphs.forEach(function (p, pi) {
+          const key = s.id + '_' + pi;
+          if (!p.vi && !state.viSentences[key]) {
+            fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=vi&dt=t&q=' + encodeURIComponent(p.en))
+              .then(function (r) { return r.json(); })
+              .then(function (d) {
+                const txt = d[0].map(function (x) { return x[0]; }).join('').trim();
+                state.viSentences[key] = txt;
+                const el = document.getElementById('vi-p-' + pi);
+                if (el) el.textContent = txt;
+              })
+              .catch(function () {
+                const el = document.getElementById('vi-p-' + pi);
+                if (el) el.textContent = 'Chưa có bản dịch ngoại tuyến cho đoạn này (bạn có thể thêm khi Sửa truyện hoặc bật mạng).';
+              });
+          }
+        });
+      }
+    }
+
+    function markStoryComplete(storyId) {
+      const s = findStory(storyId);
+      if (!s) return;
+      const total = state.sentences.length || countStorySentences(s);
+      saveReadingProgress(storyId, total - 1, s.paragraphs.length - 1, total);
+      renderReader(s);
+    }
+
+    function setRate(val) {
+      const next = Math.max(0.7, Math.min(1.2, Number(val) || 1.0));
+      state.rate = Math.round(next * 10) / 10;
+      const lbl = document.getElementById('rate-label');
+      if (lbl) lbl.textContent = state.rate.toFixed(1) + 'x';
+      const slider = document.getElementById('rate-slider');
+      if (slider) slider.value = String(state.rate);
+      if (state.reading && !state.paused && state.sentIndex >= 0) {
+        speechSynthesis.cancel();
+        speakNextSentence();
+      }
+    }
+
+    function changeFont(delta) {
+      state.fontSize = Math.max(15, Math.min(28, state.fontSize + delta));
+      safeSet(STORAGE_SIZE, String(state.fontSize));
+      const s = findStory(state.activeStoryId);
+      if (s) renderReader(s);
+    }
+
+    function toggleVi() {
+      state.showVi = !state.showVi;
+      const s = findStory(state.activeStoryId);
+      if (s) renderReader(s);
+    }
+
+    function startReadingAt(index) {
+      if (!('speechSynthesis' in window) || !state.sentences.length) return;
+      speechSynthesis.cancel();
+      state.reading = true;
+      state.paused = false;
+      state.sentIndex = Math.max(0, Math.min(index, state.sentences.length - 1));
+      const btn = document.getElementById('read-btn');
+      if (btn) btn.textContent = 'Tạm dừng';
+      const stopBtn = document.getElementById('stop-btn');
+      if (stopBtn) stopBtn.classList.remove('hidden');
+      speakNextSentence();
+    }
+
+    function resumeFromBookmark() {
+      const prog = state.progress[state.activeStoryId];
+      const idx = prog && Number.isFinite(prog.sentIndex) ? prog.sentIndex : 0;
+      const span = document.querySelector('.sent-span[data-idx="' + idx + '"]');
+      if (span) span.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      startReadingAt(idx);
+    }
+
+    function readFromParagraph(pi) {
+      const idx = state.sentences.findIndex(function (item) { return item.paraIndex === pi; });
+      if (idx >= 0) startReadingAt(idx);
+    }
+
+    function toggleReadAll() {
+      if (!('speechSynthesis' in window)) return;
+      const btn = document.getElementById('read-btn');
+      if (state.reading && !state.paused) {
+        speechSynthesis.pause();
+        state.paused = true;
+        if (btn) btn.textContent = 'Tiếp tục';
+        return;
+      }
+      if (state.reading && state.paused) {
+        speechSynthesis.resume();
+        state.paused = false;
+        if (btn) btn.textContent = 'Tạm dừng';
+        return;
+      }
+      const prog = state.progress[state.activeStoryId];
+      const startIdx = prog && prog.sentIndex > 0 && prog.sentIndex < state.sentences.length - 1 ? prog.sentIndex : 0;
+      startReadingAt(startIdx);
+    }
+
+    function speakNextSentence() {
+      if (!state.reading || state.sentIndex >= state.sentences.length) {
+        stopReading();
+        return;
+      }
+      document.querySelectorAll('.sent-active, .sent-bookmark').forEach(function (el) {
+        el.classList.remove('sent-active');
+        el.classList.remove('sent-bookmark');
+      });
+      const current = state.sentences[state.sentIndex];
+      const span = document.querySelector('.sent-span[data-idx="' + state.sentIndex + '"]');
+      if (span) {
+        span.classList.add('sent-active');
+        span.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      if (state.activeStoryId) {
+        saveReadingProgress(state.activeStoryId, state.sentIndex, current.paraIndex, state.sentences.length);
+      }
+      const myIdx = state.sentIndex;
+      speakText(
+        current.text,
+        state.rate,
+        function () {
+          if (!state.reading || state.sentIndex !== myIdx) return;
+          state.sentIndex++;
+          speakNextSentence();
+        },
+        function (ev) {
+          if (ev && (ev.error === 'interrupted' || ev.error === 'canceled')) return;
+          stopReading();
+        }
+      );
+    }
+
+    function positionPopup(popup, rect) {
+      if (window.innerWidth < 640) {
+        popup.style.left = '12px';
+        popup.style.right = '12px';
+        popup.style.top = 'auto';
+        popup.style.bottom = '16px';
+        popup.style.width = 'auto';
+        return;
+      }
+      const width = 308;
+      popup.style.right = 'auto';
+      popup.style.bottom = 'auto';
+      popup.style.width = width + 'px';
+      let left = rect.left + rect.width / 2 - width / 2;
+      left = Math.max(12, Math.min(left, window.innerWidth - width - 12));
+      let top = rect.bottom + 8;
+      if (top + 225 > window.innerHeight - 12) {
+        top = Math.max(68, rect.top - 215);
+      }
+      popup.style.left = left + 'px';
+      popup.style.top = top + 'px';
+    }
+
+    async function onWordClick(ev, el) {
+      ev.stopPropagation();
+      const word = el.dataset.word;
+      const sent = el.dataset.sent;
+      const sidx = Number(el.dataset.sidx);
+      const pidx = Number(el.dataset.pidx);
+      if (!word) return;
+
+      if (state.activeStoryId && Number.isFinite(sidx) && state.sentences.length) {
+        saveReadingProgress(state.activeStoryId, sidx, pidx, state.sentences.length);
+      }
+
+      document.querySelectorAll('.word-active').forEach(function (x) { x.classList.remove('word-active'); });
+      el.classList.add('word-active');
+
+      if (state.reading && !state.paused && 'speechSynthesis' in window) {
+        speechSynthesis.pause();
+        state.paused = true;
+        const btn = document.getElementById('read-btn');
+        if (btn) btn.textContent = 'Tiếp tục';
+      } else if ('speechSynthesis' in window) {
+        speechSynthesis.cancel();
+      }
+      speakText(word, 0.92);
+
+      const popup = document.getElementById('word-popup');
+      positionPopup(popup, el.getBoundingClientRect());
+      popup.classList.remove('hidden');
+      popup.innerHTML =
+        '<div class="flex justify-between items-start gap-2 mb-1">' +
+          '<strong class="font-serif text-lg">' + escapeHtml(word) + '</strong>' +
+          '<button type="button" onclick="hidePopup()" aria-label="Đóng" class="text-[#78716C] hover:text-[#1C1917] dark:hover:text-white px-1">✕</button>' +
+        '</div>' +
+        '<p class="text-xs text-[#78716C] dark:text-[#9A948A]">Đang tra nghĩa tiếng Việt...</p>';
+
+      const myToken = ++state.lookupToken;
+      const key = word.toLowerCase();
+      let data = state.dictCache[key] || null;
+
+      if (!data && navigator.onLine) {
+        let phonetic = '';
+        let pos = '';
+        let vi = '';
+        try {
+          const results = await Promise.allSettled([
+            fetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(key)).then(function (r) { return r.ok ? r.json() : null; }),
+            fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=vi&dt=t&q=' + encodeURIComponent(word)).then(function (r) { return r.ok ? r.json() : null; })
+          ]);
+          if (results[0].status === 'fulfilled' && results[0].value && results[0].value[0]) {
+            const entry = results[0].value[0];
+            phonetic = entry.phonetic || (entry.phonetics && entry.phonetics.find(function (p) { return p.text; }) ? entry.phonetics.find(function (p) { return p.text; }).text : '') || '';
+            pos = (entry.meanings && entry.meanings[0] && entry.meanings[0].partOfSpeech) || '';
+          }
+          if (results[1].status === 'fulfilled' && results[1].value && Array.isArray(results[1].value[0])) {
+            vi = results[1].value[0].map(function (x) { return x[0] || ''; }).join('').trim();
+          }
+        } catch (e) {}
+
+        if (vi) {
+          const offFallback = lookupOffline(word);
+          data = {
+            word: word,
+            phonetic: phonetic || (offFallback ? offFallback.phonetic : ''),
+            pos: pos || (offFallback ? offFallback.pos : ''),
+            vi: vi,
+            source: 'online'
+          };
+          state.dictCache[key] = data;
+          saveDictCache();
+        }
+      }
+
+      if (!data) {
+        data = lookupOffline(word) || { word: word, phonetic: '', pos: '', vi: '', source: 'none' };
+      }
+
+      if (myToken !== state.lookupToken) return;
+
+      state.activeLookup = { word: data.word, phonetic: data.phonetic, pos: data.pos, vi: data.vi, sent: sent };
+      const saved = state.vocab.some(function (v) { return v.word.toLowerCase() === key; });
+      const metaText = [data.phonetic, data.pos].filter(Boolean).join(' · ');
+      const sourceNote = data.source === 'offline'
+        ? '<div class="mt-1 text-[11px] text-[#78716C] dark:text-[#9A948A]">Nguồn: Từ điển ngoại tuyến cơ bản</div>'
+        : '';
+
+      popup.innerHTML =
+        '<div class="flex justify-between items-start gap-2 mb-1">' +
+          '<div>' +
+            '<div class="font-serif text-xl font-semibold leading-tight">' + escapeHtml(word) + '</div>' +
+            (metaText ? '<div class="text-xs font-mono text-[#78716C] dark:text-[#9A948A] mt-0.5">' + escapeHtml(metaText) + '</div>' : '') +
+          '</div>' +
+          '<button type="button" onclick="hidePopup()" aria-label="Đóng hộp tra từ" class="text-[#78716C] hover:text-[#1C1917] dark:hover:text-white px-1.5 py-0.5">✕</button>' +
+        '</div>' +
+        '<div class="my-3">' +
+          (data.vi
+            ? '<div class="text-[15px] font-semibold text-[#0F766E] dark:text-[#5EEAD4]">' + escapeHtml(data.vi) + '</div>' + sourceNote
+            : '<div class="text-xs leading-relaxed text-amber-800 dark:text-amber-200 bg-amber-50 dark:bg-amber-950/40 rounded-lg p-2.5">Không có kết nối mạng và từ này chưa có trong bộ từ cơ bản. Vui lòng thử lại khi có mạng.</div>') +
+        '</div>' +
+        '<div class="flex items-center gap-2 pt-2 border-t border-[#F0EDE6] dark:border-[#2C2822]">' +
+          '<button type="button" onclick="if(state.activeLookup){speechSynthesis.cancel();speakText(state.activeLookup.word,0.9);}" class="flex-1 py-2 px-3 rounded-lg border border-[#D6D3CD] dark:border-[#3D3830] hover:bg-[#F2F0EC] dark:hover:bg-[#26231F] text-xs font-medium">Nghe lại</button>' +
+          '<button type="button" onclick="saveActiveWord()" class="flex-1 py-2 px-3 rounded-lg ' +
+            (saved ? 'bg-[#E6F4F1] dark:bg-[#134E4A]/60 text-[#0F766E] dark:text-[#5EEAD4]' : 'bg-[#0F766E] hover:bg-[#115E59] text-white') +
+            ' text-xs font-medium">' + (saved ? 'Đã lưu' : 'Lưu từ vựng') + '</button>' +
+        '</div>';
+    }
+
+    function saveActiveWord() {
+      const l = state.activeLookup;
+      if (!l) return;
+      const story = findStory(state.activeStoryId);
+      const exists = state.vocab.find(function (v) { return v.word.toLowerCase() === l.word.toLowerCase(); });
+      if (!exists) {
+        state.vocab.unshift({
+          id: Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          word: l.word,
+          viMeaning: l.vi || '(Chưa có nghĩa)',
+          phonetic: l.phonetic || '',
+          partOfSpeech: l.pos || '',
+          contextSentence: l.sent || '',
+          storyTitle: story ? story.title : 'Truyện của tôi',
+          mastered: false
+        });
+        saveData();
+        // Highlight newly saved word in DOM
+        document.querySelectorAll('.word-token').forEach(function (el) {
+          if (el.dataset.word && el.dataset.word.toLowerCase() === l.word.toLowerCase()) {
+            el.classList.add('word-saved');
+          }
+        });
+      }
+      hidePopup();
+    }
+
+    function renderAdd() {
+      const el = document.getElementById('view-add');
+      if (!el) return;
+      const editing = state.editingStoryId
+        ? state.customStories.find(function (s) { return s.id === state.editingStoryId; })
+        : null;
+
+      const enValue = editing ? editing.paragraphs.map(function (p) { return p.en; }).join('\n\n') : '';
+      const viValue = editing ? editing.paragraphs.map(function (p) { return p.vi || ''; }).join('\n\n') : '';
+
+      el.innerHTML =
+        '<div class="max-w-2xl mx-auto">' +
+          '<h1 class="font-serif text-3xl font-semibold tracking-tight mb-2">' + (editing ? 'Chỉnh sửa truyện' : 'Tự thêm truyện mới') + '</h1>' +
+          '<p class="text-sm leading-relaxed text-[#57534E] dark:text-[#C7C2B8] mb-6">' +
+            (editing
+              ? 'Cập nhật tiêu đề, nội dung tiếng Anh hoặc bổ sung bản dịch tiếng Việt từng đoạn để đọc ngoại tuyến.'
+              : 'Dán bất kỳ đoạn văn tiếng Anh nào để luyện đọc, tra từ và nghe phát âm. Có thể nhập kèm bản dịch tiếng Việt tùy chọn để dùng khi mất mạng.') +
+          '</p>' +
+          '<form onsubmit="submitStory(event)" class="space-y-5">' +
+            '<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">' +
+              '<div class="sm:col-span-2">' +
+                '<label for="in-title" class="block text-sm font-medium mb-1.5">Tiêu đề truyện</label>' +
+                '<input id="in-title" required value="' + escapeHtml(editing ? editing.title : '') + '" placeholder="Ví dụ: The Rainy Morning" class="w-full px-3.5 py-2.5 rounded-lg bg-white dark:bg-[#1D1B18] border border-[#D6D3CD] dark:border-[#3D3830] focus:outline-none focus:border-[#0F766E] dark:focus:border-[#2DD4BF]" />' +
+              '</div>' +
+              '<div>' +
+                '<label for="in-level" class="block text-sm font-medium mb-1.5">Mức độ</label>' +
+                '<select id="in-level" class="w-full px-3.5 py-2.5 rounded-lg bg-white dark:bg-[#1D1B18] border border-[#D6D3CD] dark:border-[#3D3830] focus:outline-none focus:border-[#0F766E] dark:focus:border-[#2DD4BF]">' +
+                  ['A2', 'A2–B1', 'B1', 'Tự chọn'].map(function (lv) {
+                    const sel = (editing ? editing.level : 'A2–B1') === lv ? ' selected' : '';
+                    return '<option value="' + lv + '"' + sel + '>' + lv + '</option>';
+                  }).join('') +
+                '</select>' +
+              '</div>' +
+            '</div>' +
+            '<div>' +
+              '<div class="flex items-center justify-between gap-2 mb-1.5">' +
+                '<label for="in-body" class="text-sm font-medium">Nội dung tiếng Anh</label>' +
+                '<button type="button" onclick="fillSampleStory()" class="text-xs font-medium text-[#0F766E] dark:text-[#5EEAD4] hover:underline">Điền đoạn mẫu</button>' +
+              '</div>' +
+              '<textarea id="in-body" rows="7" required oninput="updateAddCounters()" placeholder="Dán văn bản tiếng Anh tại đây. Cách nhau giữa các đoạn bằng một dòng trống..." class="w-full px-3.5 py-2.5 rounded-lg bg-white dark:bg-[#1D1B18] border border-[#D6D3CD] dark:border-[#3D3830] font-serif text-[15px] leading-relaxed focus:outline-none focus:border-[#0F766E] dark:focus:border-[#2DD4BF]">' + escapeHtml(enValue) + '</textarea>' +
+            '</div>' +
+            '<div>' +
+              '<label for="in-vi" class="block text-sm font-medium mb-1.5">Bản dịch tiếng Việt <span class="text-xs font-normal text-[#78716C] dark:text-[#9A948A]">(tùy chọn — dùng offline)</span></label>' +
+              '<textarea id="in-vi" rows="5" oninput="updateAddCounters()" placeholder="Nhập bản dịch tiếng Việt tương ứng với từng đoạn tiếng Anh ở trên (cách đoạn bằng một dòng trống)..." class="w-full px-3.5 py-2.5 rounded-lg bg-white dark:bg-[#1D1B18] border border-[#D6D3CD] dark:border-[#3D3830] text-sm leading-relaxed focus:outline-none focus:border-[#0F766E] dark:focus:border-[#2DD4BF]">' + escapeHtml(viValue) + '</textarea>' +
+              '<div id="add-counters" class="mt-1.5 text-xs text-[#78716C] dark:text-[#9A948A] tabular-nums"></div>' +
+            '</div>' +
+            '<div class="flex flex-wrap items-center gap-3 pt-1">' +
+              '<button type="submit" class="px-5 py-2.5 rounded-lg bg-[#0F766E] text-white text-sm font-medium hover:bg-[#115E59]">' + (editing ? 'Lưu thay đổi' : 'Lưu vào thư viện') + '</button>' +
+              '<button type="button" onclick="cancelAddEdit()" class="px-5 py-2.5 rounded-lg border border-[#D6D3CD] dark:border-[#3D3830] bg-white dark:bg-[#1D1B18] text-sm font-medium hover:bg-[#F2F0EC] dark:hover:bg-[#26231F]">Hủy</button>' +
+            '</div>' +
+          '</form>' +
+        '</div>';
+
+      updateAddCounters();
+    }
+
+    function updateAddCounters() {
+      const counter = document.getElementById('add-counters');
+      const bodyEl = document.getElementById('in-body');
+      const viEl = document.getElementById('in-vi');
+      if (!counter || !bodyEl || !viEl) return;
+      const enText = bodyEl.value.trim();
+      const viText = viEl.value.trim();
+      const enParas = enText ? enText.split(/\n\s*\n/).map(function (x) { return x.trim(); }).filter(Boolean).length : 0;
+      const viParas = viText ? viText.split(/\n\s*\n/).map(function (x) { return x.trim(); }).filter(Boolean).length : 0;
+      const wc = enText ? enText.split(/\s+/).filter(Boolean).length : 0;
+      counter.textContent = wc + ' từ · ' + enParas + ' đoạn tiếng Anh' + (viParas ? ' · ' + viParas + ' đoạn dịch Việt' : '');
+    }
+
+    function fillSampleStory() {
+      const t = document.getElementById('in-title');
+      const l = document.getElementById('in-level');
+      const b = document.getElementById('in-body');
+      const v = document.getElementById('in-vi');
+      if (t) t.value = "Grandmother's Lemon Cake";
+      if (l) l.value = 'A2';
+      if (b) {
+        b.value = "Last Sunday, Anna baked a lemon cake for her grandmother's birthday. She had never baked a cake alone before, so she read the recipe carefully.\n\nAfter an hour in the oven, the kitchen smelled warm and sweet. When she placed the golden cake on the table, her grandmother smiled with delight and shared two warm slices together.";
+      }
+      if (v) {
+        v.value = 'Chủ nhật tuần trước, Anna tự tay nướng một chiếc bánh chanh nhân dịp sinh nhật bà. Cô chưa từng tự nướng bánh một mình nên đã đọc công thức rất cẩn thận.\n\nSau một giờ trong lò nướng, căn bếp ngập tràn mùi thơm ấm áp và ngọt ngào. Khi cô đặt chiếc bánh vàng ươm lên bàn, bà mỉm cười thích thú và hai bà cháu cùng nhau thưởng thức hai lát bánh ấm nóng.';
+      }
+      updateAddCounters();
+    }
+
+    function cancelAddEdit() {
+      state.editingStoryId = null;
+      switchTab('library');
+    }
+
+    function submitStory(ev) {
+      ev.preventDefault();
+      const title = document.getElementById('in-title').value.trim();
+      const level = document.getElementById('in-level').value;
+      const body = document.getElementById('in-body').value.trim();
+      const viRaw = document.getElementById('in-vi').value.trim();
+
+      const enList = body.split(/\n\s*\n/).map(function (x) { return x.replace(/\n+/g, ' ').trim(); }).filter(Boolean);
+      const viList = viRaw ? viRaw.split(/\n\s*\n/).map(function (x) { return x.replace(/\n+/g, ' ').trim(); }) : [];
+
+      if (!title || !enList.length) return;
+      const paragraphs = enList.map(function (en, i) {
+        const obj = { en: en };
+        if (viList[i]) obj.vi = viList[i];
+        return obj;
+      });
+      const summary = paragraphs[0].en.length > 135 ? paragraphs[0].en.slice(0, 135).trim() + '...' : paragraphs[0].en;
+
+      if (state.editingStoryId) {
+        const idx = state.customStories.findIndex(function (s) { return s.id === state.editingStoryId; });
+        if (idx >= 0) {
+          state.customStories[idx] = Object.assign({}, state.customStories[idx], {
+            title: title,
+            level: level,
+            summary: summary,
+            paragraphs: paragraphs
+          });
+          const targetId = state.customStories[idx].id;
+          state.editingStoryId = null;
+          // Clear cached live translations for this story
+          Object.keys(state.viSentences).forEach(function (k) {
+            if (k.indexOf(targetId + '_') === 0) delete state.viSentences[k];
+          });
+          saveData();
+          openStory(targetId);
+          return;
+        }
+      }
+
+      const story = {
+        id: 'custom-' + Date.now(),
+        title: title,
+        level: level,
+        genre: 'Truyện của bạn',
+        summary: summary,
+        paragraphs: paragraphs,
+        coverGradient: 'from-[#1F4E4A] via-[#285952] to-[#3B4252]',
+        isCustom: true,
+        createdAt: Date.now()
+      };
+      state.customStories.unshift(story);
+      saveData();
+      openStory(story.id);
+    }
+
+    function getFilteredVocab() {
+      const q = state.vocabQuery.trim().toLowerCase();
+      return state.vocab.filter(function (v) {
+        if (state.vocabFilter === 'learning' && v.mastered) return false;
+        if (state.vocabFilter === 'mastered' && !v.mastered) return false;
+        if (!q) return true;
+        return (
+          String(v.word || '').toLowerCase().includes(q) ||
+          String(v.viMeaning || '').toLowerCase().includes(q) ||
+          String(v.storyTitle || '').toLowerCase().includes(q)
+        );
+      });
+    }
+
+    function getFlashDeck(filtered) {
+      if (!state.flashOrder) return filtered;
+      const byId = {};
+      filtered.forEach(function (item) { byId[item.id] = item; });
+      const ordered = state.flashOrder.map(function (id) { return byId[id]; }).filter(Boolean);
+      const seen = new Set(ordered.map(function (i) { return i.id; }));
+      filtered.forEach(function (i) { if (!seen.has(i.id)) ordered.push(i); });
+      return ordered;
+    }
+
+    function highlightWordHtml(sentence, word) {
+      const safeSent = escapeHtml(sentence || '');
+      const clean = String(word || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      if (!clean) return safeSent;
+      try {
+        const re = new RegExp('(\\b' + clean + '\\w*\\b)', 'gi');
+        return safeSent.replace(re, '<strong class="font-semibold text-[#0F766E] dark:text-[#5EEAD4] not-italic">$1</strong>');
+      } catch (e) {
+        return safeSent;
+      }
+    }
+
+    function renderVocab() {
+      const el = document.getElementById('view-vocab');
+      if (!el) return;
+
+      if (!state.vocab.length) {
+        el.innerHTML =
+          '<div class="max-w-xl mx-auto text-center py-16 px-4 rounded-xl border border-[#E6E2DA] dark:border-[#332F29] bg-white dark:bg-[#1D1B18]">' +
+            '<h1 class="font-serif text-2xl font-semibold mb-2">Sổ tay từ vựng đang trống</h1>' +
+            '<p class="text-sm leading-relaxed text-[#57534E] dark:text-[#C7C2B8] mb-5">Bấm vào bất kỳ từ nào trong khi đọc truyện để xem nghĩa tiếng Việt, lưu lại và ôn tập bằng danh sách hoặc Flashcard tại đây.</p>' +
+            '<button type="button" onclick="switchTab(\'library\')" class="px-4 py-2 rounded-lg bg-[#0F766E] text-white text-sm font-medium hover:bg-[#115E59]">Mở thư viện truyện</button>' +
+          '</div>';
+        return;
+      }
+
+      const masteredCount = state.vocab.filter(function (x) { return x.mastered; }).length;
+      const learningCount = state.vocab.length - masteredCount;
+      const filtered = getFilteredVocab();
+
+      const filterBtns = [
+        { k: 'all', label: 'Tất cả' },
+        { k: 'learning', label: 'Đang học' },
+        { k: 'mastered', label: 'Đã thuộc' }
+      ].map(function (f) {
+        const active = state.vocabFilter === f.k;
+        return '<button type="button" onclick="setVocabFilter(\'' + f.k + '\')" class="px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap transition-colors ' +
+          (active ? 'bg-white dark:bg-[#2E2A25] text-[#1C1917] dark:text-[#F5F3EE] shadow-sm' : 'text-[#57534E] dark:text-[#A8A297] hover:text-[#1C1917] dark:hover:text-white') +
+          '">' + f.label + '</button>';
+      }).join('');
+
+      const modeBtns =
+        '<div class="inline-flex items-center gap-1 p-1 rounded-lg bg-[#F2F0EC] dark:bg-[#1D1B18]">' +
+          '<button type="button" onclick="setVocabMode(\'list\')" class="px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap ' +
+            (state.vocabMode === 'list' ? 'bg-white dark:bg-[#2E2A25] text-[#1C1917] dark:text-[#F5F3EE] shadow-sm' : 'text-[#57534E] dark:text-[#A8A297]') +
+            '">Danh sách</button>' +
+          '<button type="button" onclick="setVocabMode(\'flashcard\')" class="px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap ' +
+            (state.vocabMode === 'flashcard' ? 'bg-white dark:bg-[#2E2A25] text-[#1C1917] dark:text-[#F5F3EE] shadow-sm' : 'text-[#57534E] dark:text-[#A8A297]') +
+            '">Flashcard</button>' +
+        '</div>';
+
+      let contentHtml = '';
+      if (!filtered.length) {
+        contentHtml = '<p class="text-center text-sm text-[#78716C] dark:text-[#9A948A] py-12">Không có từ vựng nào khớp với bộ lọc hiện tại.</p>';
+      } else if (state.vocabMode === 'flashcard') {
+        const deck = getFlashDeck(filtered);
+        if (state.flashIndex >= deck.length) state.flashIndex = 0;
+        if (state.flashIndex < 0) state.flashIndex = deck.length - 1;
+        const card = deck[state.flashIndex];
+        const meta = [card.phonetic, card.partOfSpeech].filter(Boolean).join(' · ');
+
+        contentHtml =
+          '<div class="max-w-lg mx-auto mt-6">' +
+            '<div class="flex items-center justify-between text-xs text-[#78716C] dark:text-[#9A948A] mb-3 tabular-nums">' +
+              '<span>Thẻ ' + (state.flashIndex + 1) + ' / ' + deck.length + ' · ' + (card.mastered ? 'Đã thuộc' : 'Đang học') + '</span>' +
+              '<button type="button" onclick="shuffleFlashcards()" class="font-medium text-[#0F766E] dark:text-[#5EEAD4] hover:underline">Xáo trộn</button>' +
+            '</div>' +
+            '<div class="flashcard-scene cursor-pointer" onclick="flipFlashcard()">' +
+              '<div class="flashcard-inner' + (state.flashFlipped ? ' is-flipped' : '') + '">' +
+                '<!-- Front -->' +
+                '<div class="flashcard-face rounded-2xl border border-[#E6E2DA] dark:border-[#332F29] bg-white dark:bg-[#1D1B18] p-7 text-center shadow-sm">' +
+                  '<div class="text-xs text-[#78716C] dark:text-[#9A948A]">Mặt trước · Chạm để lật thẻ</div>' +
+                  '<div class="my-auto py-6">' +
+                    '<div class="font-serif text-4xl font-semibold tracking-tight mb-2">' + escapeHtml(card.word) + '</div>' +
+                    (meta ? '<div class="text-sm font-mono text-[#78716C] dark:text-[#9A948A]">' + escapeHtml(meta) + '</div>' : '') +
+                  '</div>' +
+                  '<div class="flex justify-center">' +
+                    '<button type="button" data-speak="' + escapeHtml(card.word) + '" onclick="event.stopPropagation();speechSynthesis.cancel();speakText(this.dataset.speak,0.9)" class="px-4 py-2 rounded-lg border border-[#D6D3CD] dark:border-[#3D3830] hover:bg-[#F2F0EC] dark:hover:bg-[#26231F] text-xs font-medium">Nghe phát âm</button>' +
+                  '</div>' +
+                '</div>' +
+                '<!-- Back -->' +
+                '<div class="flashcard-face flashcard-back rounded-2xl border border-[#0F766E]/35 dark:border-[#2DD4BF]/35 bg-[#F4FAF9] dark:bg-[#182221] p-7 text-center shadow-sm">' +
+                  '<div class="text-xs text-[#0F766E] dark:text-[#5EEAD4]">' + escapeHtml(card.word) + (meta ? ' · ' + escapeHtml(meta) : '') + '</div>' +
+                  '<div class="my-auto py-4">' +
+                    '<div class="text-2xl font-semibold text-[#0F766E] dark:text-[#5EEAD4] mb-3">' + escapeHtml(card.viMeaning) + '</div>' +
+                    (card.contextSentence ? '<p class="font-serif italic text-sm leading-relaxed text-[#44403C] dark:text-[#D6D1C7]">“' + highlightWordHtml(card.contextSentence, card.word) + '”</p>' : '') +
+                    '<div class="text-xs text-[#78716C] dark:text-[#9A948A] mt-3">Nguồn: ' + escapeHtml(card.storyTitle) + '</div>' +
+                  '</div>' +
+                  '<div class="flex justify-center gap-2">' +
+                    '<button type="button" data-speak="' + escapeHtml(card.word) + '" onclick="event.stopPropagation();speechSynthesis.cancel();speakText(this.dataset.speak,0.9)" class="px-3.5 py-2 rounded-lg border border-[#D6D3CD] dark:border-[#3D3830] bg-white dark:bg-[#1D1B18] text-xs font-medium">Nghe lại</button>' +
+                    '<button type="button" data-id="' + escapeHtml(card.id) + '" onclick="event.stopPropagation();toggleMastered(this.dataset.id)" class="px-3.5 py-2 rounded-lg ' +
+                      (card.mastered ? 'bg-white dark:bg-[#26231F] border border-[#D6D3CD] dark:border-[#3D3830]' : 'bg-[#0F766E] text-white') +
+                      ' text-xs font-medium">' + (card.mastered ? 'Học lại' : 'Đã thuộc') + '</button>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="mt-5 flex items-center justify-between gap-3">' +
+              '<button type="button" onclick="stepFlashcard(-1)" class="px-4 py-2 rounded-lg border border-[#D6D3CD] dark:border-[#3D3830] bg-white dark:bg-[#1D1B18] hover:bg-[#F2F0EC] dark:hover:bg-[#26231F] text-sm font-medium">← Thẻ trước</button>' +
+              '<button type="button" onclick="flipFlashcard()" class="px-4 py-2 rounded-lg bg-[#0F766E] text-white hover:bg-[#115E59] text-sm font-medium">Lật thẻ</button>' +
+              '<button type="button" onclick="stepFlashcard(1)" class="px-4 py-2 rounded-lg border border-[#D6D3CD] dark:border-[#3D3830] bg-white dark:bg-[#1D1B18] hover:bg-[#F2F0EC] dark:hover:bg-[#26231F] text-sm font-medium">Thẻ tiếp →</button>' +
+            '</div>' +
+            '<p class="mt-3 text-center text-[11px] text-[#78716C] dark:text-[#9A948A]">Phím tắt: Space để lật thẻ · ← / → để chuyển thẻ</p>' +
+          '</div>';
+      } else {
+        const rows = filtered.map(function (v) {
+          const meta = [v.phonetic, v.partOfSpeech].filter(Boolean).join(' · ');
+          return (
+            '<div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-start justify-between gap-3">' +
+              '<div class="min-w-0 flex-1">' +
+                '<div class="flex items-baseline gap-2.5 flex-wrap">' +
+                  '<span class="font-serif text-xl font-semibold ' + (v.mastered ? 'line-through opacity-55' : '') + '">' + escapeHtml(v.word) + '</span>' +
+                  (meta ? '<span class="text-xs font-mono text-[#78716C] dark:text-[#9A948A]">' + escapeHtml(meta) + '</span>' : '') +
+                  '<span class="text-xs font-medium ' + (v.mastered ? 'text-[#0F766E] dark:text-[#5EEAD4]' : 'text-[#78716C] dark:text-[#9A948A]') + '">' + (v.mastered ? 'Đã thuộc' : 'Đang học') + '</span>' +
+                '</div>' +
+                '<div class="text-[15px] font-medium mt-1">' + escapeHtml(v.viMeaning) + '</div>' +
+                (v.contextSentence ? '<div class="text-sm text-[#57534E] dark:text-[#C7C2B8] mt-1.5 font-serif italic leading-relaxed">“' + highlightWordHtml(v.contextSentence, v.word) + '”</div>' : '') +
+                '<div class="text-xs text-[#78716C] dark:text-[#9A948A] mt-1.5">Nguồn: ' + escapeHtml(v.storyTitle) + '</div>' +
+              '</div>' +
+              '<div class="flex items-center gap-2 shrink-0 text-xs">' +
+                '<button type="button" data-speak="' + escapeHtml(v.word) + '" onclick="speechSynthesis.cancel();speakText(this.dataset.speak,0.9)" class="px-3 py-1.5 rounded-lg border border-[#D6D3CD] dark:border-[#3D3830] hover:bg-[#F2F0EC] dark:hover:bg-[#26231F] font-medium">Nghe</button>' +
+                '<button type="button" data-id="' + escapeHtml(v.id) + '" onclick="toggleMastered(this.dataset.id)" class="px-3 py-1.5 rounded-lg border ' +
+                  (v.mastered ? 'border-[#0F766E]/40 bg-[#E6F4F1] dark:bg-[#134E4A]/50 text-[#0F766E] dark:text-[#5EEAD4]' : 'border-[#D6D3CD] dark:border-[#3D3830] hover:bg-[#F2F0EC] dark:hover:bg-[#26231F]') +
+                  ' font-medium">' + (v.mastered ? 'Học lại' : 'Đã thuộc') + '</button>' +
+                '<button type="button" data-id="' + escapeHtml(v.id) + '" onclick="deleteVocab(this.dataset.id)" class="px-2.5 py-1.5 rounded-lg text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 font-medium">Xóa</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        contentHtml = '<div class="rounded-xl border border-[#E6E2DA] dark:border-[#332F29] bg-white dark:bg-[#1D1B18] divide-y divide-[#E6E2DA] dark:divide-[#2C2822]">' + rows + '</div>';
+      }
+
+      el.innerHTML =
+        '<div class="max-w-3xl mx-auto">' +
+          '<div class="flex flex-wrap items-end justify-between gap-4 border-b border-[#E6E2DA] dark:border-[#332F29] pb-6 mb-6">' +
+            '<div>' +
+              '<h1 class="font-serif text-3xl font-semibold tracking-tight">Sổ tay từ vựng</h1>' +
+              '<p class="text-sm text-[#78716C] dark:text-[#9A948A] tabular-nums mt-1">' + state.vocab.length + ' từ đã lưu · ' + learningCount + ' đang học · ' + masteredCount + ' đã thuộc</p>' +
+            '</div>' +
+            '<div class="flex items-center gap-2">' +
+              '<button type="button" onclick="exportCsv()" class="px-3.5 py-2 rounded-lg bg-[#0F766E] text-white text-xs font-medium hover:bg-[#115E59] whitespace-nowrap">Xuất CSV</button>' +
+              '<button type="button" onclick="exportTxt()" class="px-3.5 py-2 rounded-lg border border-[#D6D3CD] dark:border-[#3D3830] bg-white dark:bg-[#1D1B18] text-xs font-medium hover:bg-[#F2F0EC] dark:hover:bg-[#26231F] whitespace-nowrap">Xuất TXT</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="flex flex-wrap items-center justify-between gap-3 mb-6">' +
+            '<div class="flex flex-wrap items-center gap-3">' +
+              modeBtns +
+              '<div class="inline-flex items-center gap-1 p-1 rounded-lg bg-[#F2F0EC] dark:bg-[#1D1B18]">' + filterBtns + '</div>' +
+            '</div>' +
+            '<input type="search" value="' + escapeHtml(state.vocabQuery) + '" oninput="setVocabQuery(this.value)" placeholder="Tìm từ hoặc nghĩa..." aria-label="Tìm từ vựng" class="w-full sm:w-52 px-3 py-1.5 text-sm rounded-lg border border-[#D6D3CD] dark:border-[#3D3830] bg-white dark:bg-[#1D1B18] focus:outline-none focus:border-[#0F766E] dark:focus:border-[#2DD4BF]" />' +
+          '</div>' +
+          contentHtml +
+        '</div>';
+    }
+
+    function setVocabMode(mode) {
+      state.vocabMode = mode;
+      state.flashFlipped = false;
+      renderVocab();
+    }
+
+    function setVocabFilter(filter) {
+      state.vocabFilter = filter;
+      state.flashIndex = 0;
+      state.flashFlipped = false;
+      state.flashOrder = null;
+      renderVocab();
+    }
+
+    function setVocabQuery(val) {
+      state.vocabQuery = val;
+      state.flashIndex = 0;
+      state.flashFlipped = false;
+      const cursorPos = val.length;
+      renderVocab();
+      const input = document.querySelector('#view-vocab input[type="search"]');
+      if (input) {
+        input.focus();
+        try { input.setSelectionRange(cursorPos, cursorPos); } catch (e) {}
+      }
+    }
+
+    function flipFlashcard() {
+      state.flashFlipped = !state.flashFlipped;
+      const inner = document.querySelector('.flashcard-inner');
+      if (inner) inner.classList.toggle('is-flipped', state.flashFlipped);
+    }
+
+    function stepFlashcard(delta) {
+      const deck = getFlashDeck(getFilteredVocab());
+      if (!deck.length) return;
+      state.flashIndex = (state.flashIndex + delta + deck.length) % deck.length;
+      state.flashFlipped = false;
+      renderVocab();
+    }
+
+    function shuffleFlashcards() {
+      const filtered = getFilteredVocab();
+      const ids = filtered.map(function (v) { return v.id; });
+      for (let i = ids.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = ids[i];
+        ids[i] = ids[j];
+        ids[j] = tmp;
+      }
+      state.flashOrder = ids;
+      state.flashIndex = 0;
+      state.flashFlipped = false;
+      renderVocab();
+    }
+
+    function toggleMastered(id) {
+      const item = state.vocab.find(function (v) { return v.id === id; });
+      if (item) item.mastered = !item.mastered;
+      saveData();
+      renderVocab();
+    }
+
+    function deleteVocab(id) {
+      state.vocab = state.vocab.filter(function (v) { return v.id !== id; });
+      saveData();
+      renderVocab();
+    }
+
+    function triggerDownload(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    }
+
+    function exportCsv() {
+      const esc = function (s) { return '"' + String(s || '').replace(/"/g, '""') + '"'; };
+      const rows = getFilteredVocab().length ? getFilteredVocab() : state.vocab;
+      const lines = [['Từ vựng', 'Phiên âm', 'Loại từ', 'Nghĩa tiếng Việt', 'Câu mẫu', 'Truyện', 'Trạng thái'].map(esc).join(',')];
+      rows.forEach(function (v) {
+        lines.push([v.word, v.phonetic, v.partOfSpeech, v.viMeaning, v.contextSentence, v.storyTitle, v.mastered ? 'Đã thuộc' : 'Đang học'].map(esc).join(','));
+      });
+      triggerDownload('\uFEFF' + lines.join('\r\n'), 'so-tay-tu-vung.csv', 'text/csv;charset=utf-8;');
+    }
+
+    function exportTxt() {
+      const rows = getFilteredVocab().length ? getFilteredVocab() : state.vocab;
+      const lines = ['SỔ TAY TỪ VỰNG — TRANG ĐỌC (A2–B1)', '========================================', ''];
+      rows.forEach(function (v, i) {
+        const meta = [v.phonetic, v.partOfSpeech].filter(Boolean).join(' · ');
+        lines.push((i + 1) + '. ' + v.word + (meta ? ' (' + meta + ')' : '') + ' [' + (v.mastered ? 'Đã thuộc' : 'Đang học') + ']');
+        lines.push('   Nghĩa: ' + v.viMeaning);
+        if (v.contextSentence) lines.push('   Câu mẫu: ' + v.contextSentence);
+        lines.push('   Nguồn: ' + v.storyTitle);
+        lines.push('');
+      });
+      triggerDownload(lines.join('\n'), 'so-tay-tu-vung.txt', 'text/plain;charset=utf-8;');
+    }
+
+    // Delegated click handler for library cards (safe against quote escaping)
+    document.addEventListener('click', function (e) {
+      const target = e.target;
+      const actionEl = target.closest ? target.closest('[data-action]') : null;
+      if (actionEl) {
+        const action = actionEl.dataset.action;
+        const id = actionEl.dataset.id;
+        if (action === 'open-story' && id) openStory(id);
+        if (action === 'edit-story' && id) editStory(id);
+        if (action === 'ask-del' && id) { state.confirmDeleteStoryId = id; renderLibrary(); }
+        if (action === 'cancel-del') { state.confirmDeleteStoryId = null; renderLibrary(); }
+        if (action === 'confirm-del' && id) deleteStory(id);
+        return;
+      }
+
+      const popup = document.getElementById('word-popup');
+      if (popup && !popup.classList.contains('hidden') && !popup.contains(target) && !target.closest('.word-token')) {
+        hidePopup();
+      }
+    });
+
+    // Keyboard shortcuts for popup & Flashcards
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        hidePopup();
+        return;
+      }
+      if (state.tab === 'vocab' && state.vocabMode === 'flashcard' && !state.activeStoryId) {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+        if (e.code === 'Space') {
+          e.preventDefault();
+          flipFlashcard();
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          stepFlashcard(1);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          stepFlashcard(-1);
+        }
+      }
+    });
+
+    // Initialize safely so body always renders even if storage is unavailable
+    function initApp() {
+      try {
+        applyTheme();
+        updateVocabCount();
+        switchTab('library');
+      } catch (err) {
+        const lib = document.getElementById('view-library');
+        if (lib) {
+          lib.classList.remove('hidden');
+          lib.innerHTML = '<p class="text-sm text-red-600">Không thể khởi tạo ứng dụng. Vui lòng tải lại trang.</p>';
+        }
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

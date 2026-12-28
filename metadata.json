@@ -1,0 +1,6 @@
+{
+  "name": "Trang Đọc — Luyện Đọc Tiếng Anh A2–B1",
+  "description": "Ứng dụng luyện đọc truyện tiếng Anh trình độ A2–B1 dành cho người Việt với tính năng tra từ trực tiếp, phát âm giọng Anh, đọc toàn bài tô vàng từng câu và sổ tay từ vựng.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
