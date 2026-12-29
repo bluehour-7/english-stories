@@ -25,6 +25,8 @@
         var saved = localStorage.getItem('trangdoc_theme');
         if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
           document.documentElement.classList.add('dark');
+        } else if (saved === 'sepia') {
+          document.documentElement.classList.add('sepia');
         }
       } catch (e) {}
     })();
@@ -182,6 +184,137 @@
       animation: popupFadeIn 150ms cubic-bezier(0.16, 1, 0.3, 1);
     }
 
+    /* Sepia warm-paper theme (light | sepia | dark) */
+    html.sepia,
+    html.sepia body {
+      background-color: #F4ECD8 !important;
+      color: #3B2F20 !important;
+    }
+    html.sepia header {
+      background-color: rgba(244, 236, 216, 0.94) !important;
+      border-bottom-color: #DFD3B8 !important;
+    }
+    html.sepia .reader-toolbar {
+      background-color: rgba(235, 224, 198, 0.96) !important;
+      border-color: #D8C9A9 !important;
+    }
+    html.sepia #word-popup {
+      background-color: #FAF4E6 !important;
+      color: #3B2F20 !important;
+      border-color: #CFC09F !important;
+    }
+    html.sepia .word-token:hover {
+      background-color: rgba(140, 74, 30, 0.14);
+      color: #7C3F16;
+    }
+    html.sepia .word-active {
+      background-color: #8C4A1E !important;
+      color: #FAF4E6 !important;
+    }
+    html.sepia .word-saved {
+      text-decoration-color: rgba(140, 74, 30, 0.6);
+    }
+    html.sepia .sent-active {
+      background-color: #F2D785 !important;
+      color: #2D2215 !important;
+    }
+    html.sepia .sent-bookmark {
+      outline-color: rgba(140, 74, 30, 0.55) !important;
+    }
+    html.sepia input[type='range'].speed-slider::-webkit-slider-runnable-track {
+      background: #CFC09F;
+    }
+    html.sepia input[type='range'].speed-slider::-webkit-slider-thumb {
+      background: #8C4A1E;
+      border-color: #FAF4E6;
+    }
+    html.sepia input[type='range'].speed-slider::-moz-range-track {
+      background: #CFC09F;
+    }
+    html.sepia input[type='range'].speed-slider::-moz-range-thumb {
+      background: #8C4A1E;
+      border-color: #FAF4E6;
+    }
+    html.sepia .bg-white,
+    html.sepia .bg-white\/80 {
+      background-color: #FAF4E6 !important;
+    }
+    html.sepia .bg-\[\#FAF9F6\] {
+      background-color: #F4ECD8 !important;
+    }
+    html.sepia .bg-\[\#F2F0EC\],
+    html.sepia .bg-\[\#EFECE5\] {
+      background-color: #E9DEC4 !important;
+    }
+    html.sepia .bg-\[\#F4FAF9\] {
+      background-color: #EFE5CB !important;
+    }
+    html.sepia .bg-\[\#E6F4F1\] {
+      background-color: #E7D5BA !important;
+    }
+    html.sepia .bg-\[\#0F766E\] {
+      background-color: #8C4A1E !important;
+    }
+    html.sepia .bg-\[\#0F766E\]:hover,
+    html.sepia .hover\:bg-\[\#115E59\]:hover {
+      background-color: #703A16 !important;
+    }
+    html.sepia .bg-\[\#0F766E\]\/10,
+    html.sepia .bg-\[\#0F766E\]\/15 {
+      background-color: rgba(140, 74, 30, 0.14) !important;
+    }
+    html.sepia .hover\:bg-\[\#F2F0EC\]:hover {
+      background-color: #E5D8BA !important;
+    }
+    html.sepia .text-\[\#1C1917\],
+    html.sepia .hover\:text-\[\#1C1917\]:hover {
+      color: #3B2F20 !important;
+    }
+    html.sepia .text-\[\#44403C\],
+    html.sepia .text-\[\#57534E\] {
+      color: #5C4B35 !important;
+    }
+    html.sepia .text-\[\#78716C\],
+    html.sepia .text-\[\#9A948A\] {
+      color: #76644B !important;
+    }
+    html.sepia .text-\[\#0F766E\],
+    html.sepia .hover\:text-\[\#0F766E\]:hover {
+      color: #8C4A1E !important;
+    }
+    html.sepia .border-\[\#E6E2DA\],
+    html.sepia .border-\[\#D6E2DA\],
+    html.sepia .border-\[\#F0EDE6\],
+    html.sepia .divide-\[\#E6E2DA\] > :not([hidden]) ~ :not([hidden]) {
+      border-color: #DCD0B4 !important;
+    }
+    html.sepia .border-\[\#D6D3CD\] {
+      border-color: #CBBBA0 !important;
+    }
+    html.sepia .border-\[\#0F766E\],
+    html.sepia .border-\[\#0F766E\]\/35,
+    html.sepia .border-\[\#0F766E\]\/40,
+    html.sepia .focus\:border-\[\#0F766E\]:focus {
+      border-color: #8C4A1E !important;
+    }
+    html.sepia .accent-\[\#0F766E\] {
+      accent-color: #8C4A1E;
+    }
+    html.sepia .tab-btn.active-tab {
+      border-bottom-color: #8C4A1E !important;
+      color: #8C4A1E !important;
+    }
+    html.sepia input:not([type='range']):not([type='checkbox']),
+    html.sepia select,
+    html.sepia textarea {
+      background-color: #FAF4E6 !important;
+      color: #3B2F20 !important;
+      border-color: #CBBBA0 !important;
+    }
+    html.sepia select#voice-select {
+      background-color: #FAF4E6 !important;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .flashcard-inner, .animate-popup, .word-token {
         transition-duration: 0.01ms !important;
@@ -214,9 +347,17 @@
         </button>
       </nav>
 
-      <button id="theme-btn" type="button" onclick="toggleTheme()" aria-label="Chuyển đổi chế độ Sáng hoặc Tối" class="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 sm:px-3 py-1.5 rounded-lg border border-[#D6D3CD] dark:border-[#3D3830] bg-white dark:bg-[#1D1B18] hover:bg-[#F2F0EC] dark:hover:bg-[#26231F] whitespace-nowrap shrink-0 transition-colors">
+      <!-- Desktop: 3-mode segmented switcher -->
+      <div class="hidden sm:inline-flex items-center p-0.5 rounded-lg border border-[#D6D3CD] dark:border-[#3D3830] bg-[#F2F0EC] dark:bg-[#1D1B18] shrink-0" role="group" aria-label="Chọn giao diện màu">
+        <button type="button" data-theme-opt="light" onclick="setTheme('light')" class="theme-opt px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap transition-colors">Sáng</button>
+        <button type="button" data-theme-opt="sepia" onclick="setTheme('sepia')" class="theme-opt px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap transition-colors">Sepia</button>
+        <button type="button" data-theme-opt="dark" onclick="setTheme('dark')" class="theme-opt px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap transition-colors">Tối</button>
+      </div>
+
+      <!-- Mobile: compact cycle button (Sáng -> Sepia -> Tối) -->
+      <button id="theme-btn" type="button" onclick="toggleTheme()" aria-label="Đổi chế độ màu Sáng, Sepia hoặc Tối" class="sm:hidden inline-flex items-center gap-1 text-xs font-medium px-2 py-1.5 rounded-lg border border-[#D6D3CD] dark:border-[#3D3830] bg-white dark:bg-[#1D1B18] hover:bg-[#F2F0EC] dark:hover:bg-[#26231F] whitespace-nowrap shrink-0 transition-colors">
         <span id="theme-icon" aria-hidden="true"></span>
-        <span id="theme-label">Tối</span>
+        <span id="theme-label">Sáng</span>
       </button>
     </div>
   </header>
@@ -486,6 +627,7 @@
     const STORAGE_VOCAB = 'trangdoc_vocab_v1';
     const STORAGE_PROGRESS = 'trangdoc_progress_v1';
     const STORAGE_THEME = 'trangdoc_theme';
+    const STORAGE_VOICE = 'trangdoc_voice_uri';
     const STORAGE_SIZE = 'trangdoc_font_size';
     const STORAGE_DICT = 'trangdoc_dict_cache_v1';
 
@@ -541,6 +683,8 @@
       activeLookup: null,
       lookupToken: 0,
       voicesReady: false,
+      voiceURI: safeGet(STORAGE_VOICE, ''),
+      availableEnglishVoices: [],
       cachedEnglishVoice: null,
       ttsWatchdog: null,
       toastTimer: null,
@@ -558,12 +702,19 @@
       const el = document.getElementById('app-toast');
       if (!el) return;
       clearTimeout(state.toastTimer);
+      const theme = getActiveTheme();
+      const defaultTone =
+        theme === 'dark'
+          ? 'bg-[#F5F3EE] text-[#141311] border-[#D6D3CD]'
+          : theme === 'sepia'
+            ? 'bg-[#3B2F20] text-[#FAF4E6] border-[#5C4B35]'
+            : 'bg-[#1C1917] text-[#FAF9F6] border-[#332F29]';
       const toneClass =
         tone === 'error'
           ? 'bg-red-50 text-red-800 border-red-200 dark:bg-red-950/90 dark:text-red-200 dark:border-red-800'
           : tone === 'warn'
             ? 'bg-amber-50 text-amber-900 border-amber-200 dark:bg-amber-950/90 dark:text-amber-200 dark:border-amber-800'
-            : 'bg-[#1C1917] text-[#FAF9F6] border-[#332F29] dark:bg-[#F5F3EE] dark:text-[#141311] dark:border-[#D6D3CD]';
+            : defaultTone;
       el.className = 'fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] max-w-[calc(100vw-24px)] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium shadow-lg border ' + toneClass;
       el.textContent = message;
       el.classList.remove('hidden');
@@ -600,24 +751,64 @@
       });
     }
 
-    function applyTheme() {
+    const THEME_ORDER = ['light', 'sepia', 'dark'];
+    const THEME_LABELS = { light: 'Sáng', sepia: 'Sepia', dark: 'Tối' };
+
+    function getActiveTheme() {
       const saved = safeGet(STORAGE_THEME, '');
-      const isDark = saved === 'dark' || (!saved && document.documentElement.classList.contains('dark'));
-      document.documentElement.classList.toggle('dark', isDark);
+      if (saved === 'light' || saved === 'sepia' || saved === 'dark') return saved;
+      if (document.documentElement.classList.contains('dark')) return 'dark';
+      if (document.documentElement.classList.contains('sepia')) return 'sepia';
+      return 'light';
+    }
+
+    function applyTheme() {
+      const theme = getActiveTheme();
+      document.documentElement.classList.toggle('dark', theme === 'dark');
+      document.documentElement.classList.toggle('sepia', theme === 'sepia');
+
       const label = document.getElementById('theme-label');
       const icon = document.getElementById('theme-icon');
-      if (label) label.textContent = isDark ? 'Sáng' : 'Tối';
-      if (icon) {
-        icon.innerHTML = isDark
-          ? '<svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
-          : '<svg class="w-3.5 h-3.5 text-[#57534E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+      const btn = document.getElementById('theme-btn');
+      if (label) label.textContent = THEME_LABELS[theme];
+      if (btn) {
+        const nextTheme = THEME_ORDER[(THEME_ORDER.indexOf(theme) + 1) % THEME_ORDER.length];
+        btn.title = 'Chế độ hiện tại: ' + THEME_LABELS[theme] + ' (bấm để chuyển sang ' + THEME_LABELS[nextTheme] + ')';
+        btn.setAttribute('aria-label', btn.title);
       }
+      if (icon) {
+        if (theme === 'dark') {
+          icon.innerHTML = '<svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+        } else if (theme === 'sepia') {
+          icon.innerHTML = '<svg class="w-3.5 h-3.5 text-[#8C4A1E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>';
+        } else {
+          icon.innerHTML = '<svg class="w-3.5 h-3.5 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+        }
+      }
+
+      document.querySelectorAll('.theme-opt').forEach(function (el) {
+        const active = el.dataset.themeOpt === theme;
+        if (active) {
+          el.className = 'theme-opt px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap transition-colors shadow-sm ' +
+            (theme === 'dark' ? 'bg-[#2E2A25] text-[#F5F3EE]' : theme === 'sepia' ? 'bg-[#FAF4E6] text-[#8C4A1E]' : 'bg-white text-[#1C1917]');
+        } else {
+          el.className = 'theme-opt px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap transition-colors ' +
+            (theme === 'dark' ? 'text-[#A8A297] hover:text-[#F5F3EE]' : theme === 'sepia' ? 'text-[#6B5B45] hover:text-[#3B2F20]' : 'text-[#57534E] hover:text-[#1C1917]');
+        }
+        el.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+
+    function setTheme(theme) {
+      if (THEME_ORDER.indexOf(theme) < 0) return;
+      safeSet(STORAGE_THEME, theme);
+      applyTheme();
     }
 
     function toggleTheme() {
-      const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
-      safeSet(STORAGE_THEME, next);
-      applyTheme();
+      const current = getActiveTheme();
+      const next = THEME_ORDER[(THEME_ORDER.indexOf(current) + 1) % THEME_ORDER.length];
+      setTheme(next);
     }
 
     function allStories() { return state.customStories.concat(BUILT_IN); }
@@ -698,20 +889,90 @@
       };
     }
 
-    /* ---------- Robust Mobile-Safe TTS (async voices + stuck pause/resume fallback) ---------- */
+    /* ---------- Robust Mobile-Safe TTS (async voices + voice picker + stuck pause/resume fallback) ---------- */
+    function formatVoiceLabel(v) {
+      let name = String(v.name || 'English Voice')
+        .replace(/^Microsoft\s+/i, '')
+        .replace(/\s+Online\s+\(Natural\)\s*/i, ' ')
+        .replace(/\s*-\s*English\s*\([^)]*\)/i, '')
+        .trim();
+      if (name.length > 26) name = name.slice(0, 24).trim() + '…';
+      return name + ' (' + v.lang + ')';
+    }
+
     function refreshEnglishVoice() {
       if (!('speechSynthesis' in window)) return null;
       const voices = speechSynthesis.getVoices() || [];
       if (!voices.length) return null;
-      const chosen =
-        voices.find(function (v) { return /Google US English|Samantha|Daniel|Microsoft Aria|Microsoft Libby/i.test(v.name) && v.lang.toLowerCase().startsWith('en'); }) ||
-        voices.find(function (v) { return v.lang.toLowerCase() === 'en-us'; }) ||
-        voices.find(function (v) { return v.lang.toLowerCase() === 'en-gb'; }) ||
-        voices.find(function (v) { return v.lang.toLowerCase().startsWith('en'); }) ||
-        null;
+
+      const enVoices = voices
+        .filter(function (v) { return v.lang && v.lang.toLowerCase().startsWith('en'); })
+        .slice()
+        .sort(function (a, b) {
+          const score = function (v) {
+            const l = v.lang.toLowerCase();
+            if (/google us english|samantha|daniel|microsoft aria|microsoft libby/i.test(v.name)) return 0;
+            if (l === 'en-us') return 1;
+            if (l === 'en-gb') return 2;
+            return 3;
+          };
+          const diff = score(a) - score(b);
+          return diff !== 0 ? diff : a.name.localeCompare(b.name);
+        });
+
+      state.availableEnglishVoices = enVoices;
+
+      let chosen = null;
+      if (state.voiceURI) {
+        chosen = enVoices.find(function (v) { return v.voiceURI === state.voiceURI; }) ||
+          voices.find(function (v) { return v.voiceURI === state.voiceURI; }) ||
+          null;
+      }
+      if (!chosen) {
+        chosen =
+          enVoices.find(function (v) { return /Google US English|Samantha|Daniel|Microsoft Aria|Microsoft Libby/i.test(v.name); }) ||
+          enVoices.find(function (v) { return v.lang.toLowerCase() === 'en-us'; }) ||
+          enVoices.find(function (v) { return v.lang.toLowerCase() === 'en-gb'; }) ||
+          enVoices[0] ||
+          null;
+      }
+
       state.cachedEnglishVoice = chosen;
       state.voicesReady = true;
+      populateVoiceSelect();
       return chosen;
+    }
+
+    function populateVoiceSelect() {
+      const sel = document.getElementById('voice-select');
+      if (!sel) return;
+      const voices = state.availableEnglishVoices || [];
+      const currentVal = state.voiceURI || '';
+      const options = ['<option value="">Tự động</option>'];
+      let matched = false;
+      voices.forEach(function (v) {
+        const isSel = v.voiceURI === currentVal;
+        if (isSel) matched = true;
+        options.push('<option value="' + escapeHtml(v.voiceURI) + '"' + (isSel ? ' selected' : '') + '>' + escapeHtml(formatVoiceLabel(v)) + '</option>');
+      });
+      sel.innerHTML = options.join('');
+      sel.value = matched ? currentVal : '';
+    }
+
+    function setVoice(uri) {
+      state.voiceURI = uri || '';
+      safeSet(STORAGE_VOICE, state.voiceURI);
+      const chosen = refreshEnglishVoice();
+      if (state.reading && !state.paused && state.sentIndex >= 0) {
+        clearTtsWatchdog();
+        try { speechSynthesis.cancel(); } catch (e) {}
+        speakNextSentence();
+      }
+      if (state.voiceURI && chosen) {
+        showToast('Đã chọn giọng đọc: ' + formatVoiceLabel(chosen));
+      } else {
+        showToast('Đã chuyển sang giọng đọc tự động.');
+      }
     }
 
     function initSpeechVoices() {
@@ -815,7 +1076,7 @@
         const active = btn.dataset.tab === tab;
         btn.className = 'tab-btn whitespace-nowrap shrink-0 py-1.5 border-b-2 transition-colors ' +
           (active
-            ? 'border-[#0F766E] text-[#0F766E] dark:border-[#2DD4BF] dark:text-[#5EEAD4]'
+            ? 'active-tab border-[#0F766E] text-[#0F766E] dark:border-[#2DD4BF] dark:text-[#5EEAD4]'
             : 'border-transparent text-[#57534E] hover:text-[#1C1917] dark:text-[#B5AFA5] dark:hover:text-[#F5F3EE]');
       });
 
@@ -952,7 +1213,7 @@
       document.querySelectorAll('.tab-btn').forEach(function (btn) {
         const active = btn.dataset.tab === 'add';
         btn.className = 'tab-btn whitespace-nowrap shrink-0 py-1.5 border-b-2 transition-colors ' +
-          (active ? 'border-[#0F766E] text-[#0F766E] dark:border-[#2DD4BF] dark:text-[#5EEAD4]' : 'border-transparent text-[#57534E] dark:text-[#B5AFA5]');
+          (active ? 'active-tab border-[#0F766E] text-[#0F766E] dark:border-[#2DD4BF] dark:text-[#5EEAD4]' : 'border-transparent text-[#57534E] dark:text-[#B5AFA5]');
       });
       renderAdd();
       window.scrollTo(0, 0);
@@ -1047,16 +1308,22 @@
           '</div>' +
           '<h1 class="font-serif text-3xl sm:text-4xl font-semibold tracking-tight mb-5">' + escapeHtml(s.title) + '</h1>' +
           resumeBanner +
-          '<div class="sticky top-14 z-20 mb-7 p-2.5 sm:p-3 rounded-xl bg-[#F2F0EC]/95 dark:bg-[#1D1B18]/95 backdrop-blur border border-[#E6E2DA] dark:border-[#332F29] flex flex-wrap items-center gap-2.5 sm:gap-3 text-sm">' +
+          '<div class="reader-toolbar sticky top-14 z-20 mb-7 p-2.5 sm:p-3 rounded-xl bg-[#F2F0EC]/95 dark:bg-[#1D1B18]/95 backdrop-blur border border-[#E6E2DA] dark:border-[#332F29] flex flex-wrap items-center gap-2 sm:gap-2.5 text-sm">' +
             '<button id="read-btn" type="button" onclick="toggleReadAll()" class="px-3.5 py-1.5 rounded-lg bg-[#0F766E] text-white text-xs sm:text-sm font-medium hover:bg-[#115E59] whitespace-nowrap">' +
               (state.reading ? (state.paused ? 'Tiếp tục' : 'Tạm dừng') : 'Đọc toàn bài') +
             '</button>' +
             '<button id="stop-btn" type="button" onclick="stopReading()" class="' + (state.reading ? '' : 'hidden ') + 'px-3 py-1.5 rounded-lg border border-[#D6D3CD] dark:border-[#444038] bg-white dark:bg-[#26231F] text-xs font-medium whitespace-nowrap">Dừng</button>' +
-            '<label class="flex items-center gap-2 text-xs text-[#57534E] dark:text-[#C7C2B8]">' +
+            '<label class="flex items-center gap-1.5 text-xs text-[#57534E] dark:text-[#C7C2B8]">' +
               '<span class="whitespace-nowrap">Tốc độ: <strong id="rate-label" class="tabular-nums text-[#1C1917] dark:text-[#F5F3EE]">' + state.rate.toFixed(1) + 'x</strong></span>' +
-              '<input id="rate-slider" type="range" min="0.7" max="1.2" step="0.1" value="' + state.rate + '" oninput="setRate(this.value)" class="speed-slider w-20" />' +
+              '<input id="rate-slider" type="range" min="0.7" max="1.2" step="0.1" value="' + state.rate + '" oninput="setRate(this.value)" class="speed-slider w-16 sm:w-20" />' +
             '</label>' +
             '<div class="hidden sm:flex items-center gap-1">' + speedPresets + '</div>' +
+            '<label class="flex items-center gap-1.5 text-xs text-[#57534E] dark:text-[#C7C2B8]">' +
+              '<span class="sr-only">Giọng đọc tiếng Anh</span>' +
+              '<select id="voice-select" onchange="setVoice(this.value)" aria-label="Chọn giọng đọc tiếng Anh" title="Chọn giọng đọc tiếng Anh" class="max-w-[148px] sm:max-w-[180px] px-2 py-1.5 rounded-lg border border-[#D6D3CD] dark:border-[#444038] bg-white dark:bg-[#26231F] text-[#1C1917] dark:text-[#F5F3EE] text-xs font-medium focus:outline-none focus:border-[#0F766E] dark:focus:border-[#2DD4BF]">' +
+                '<option value="">Tự động</option>' +
+              '</select>' +
+            '</label>' +
             '<div class="flex items-center gap-1 ml-auto">' +
               '<button type="button" onclick="changeFont(-2)" aria-label="Giảm cỡ chữ" class="px-2.5 py-1 rounded border border-[#D6D3CD] dark:border-[#444038] bg-white dark:bg-[#26231F] text-xs font-semibold">A-</button>' +
               '<span class="text-xs w-9 text-center tabular-nums text-[#78716C] dark:text-[#9A948A]">' + state.fontSize + 'px</span>' +
@@ -1072,6 +1339,9 @@
             '<button type="button" onclick="markStoryComplete(\'' + escapeHtml(s.id) + '\')" class="px-3 py-1.5 rounded-lg border border-[#D6D3CD] dark:border-[#3D3830] text-[#1C1917] dark:text-[#F5F3EE] hover:bg-[#F2F0EC] dark:hover:bg-[#26231F] font-medium">Đánh dấu đã đọc xong</button>' +
           '</div>' +
         '</div>';
+
+      populateVoiceSelect();
+      if (!state.voicesReady) refreshEnglishVoice();
 
       if (state.showVi) {
         s.paragraphs.forEach(function (p, pi) {
